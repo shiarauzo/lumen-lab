@@ -10,6 +10,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: base, lastModified: now },
     { url: `${base}/articulos`, lastModified: now },
     { url: `${base}/noticias`, lastModified: now },
+    { url: `${base}/explicado`, lastModified: now },
+    { url: `${base}/camino`, lastModified: now },
+    { url: `${base}/voces`, lastModified: now },
+    { url: `${base}/laboratorio`, lastModified: now },
     { url: `${base}/acerca`, lastModified: now },
   ];
 

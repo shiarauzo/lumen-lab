@@ -17,6 +17,7 @@ export default function NotFound() {
           <Link href="/">Ir al inicio</Link>
           <Link href="/articulos">Ver artículos</Link>
           <Link href="/noticias">Ver noticias</Link>
+          <Link href="/explicado">Ver Explicado</Link>
           <Link href="/acerca">Leer acerca de la revista</Link>
         </nav>
       </EditorialFrame>

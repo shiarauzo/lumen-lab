@@ -229,10 +229,10 @@ a {
 
 .nav-desktop {
   display: none;
-  gap: 0.1rem;
+  gap: 0;
   margin-left: auto;
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.6875rem;
   letter-spacing: 0.04em;
 }
 
@@ -282,32 +282,54 @@ a {
 }
 
 .header-modes {
-  margin-top: 0.55rem;
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 0.45rem;
 }
 
-.mode-switch {
-  display: grid;
-  grid-template-columns: 1fr 1fr 1fr;
+.chip-switch {
+  display: inline-grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  width: max-content;
+  max-width: 100%;
   border: 1px solid var(--line);
 }
 
-.mode-switch button {
-  min-height: 44px;
+.chip-switch button {
+  position: relative;
   border: 0;
   background: transparent;
   color: var(--muted);
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.6875rem;
   letter-spacing: 0.04em;
+  line-height: 1.2;
+  padding: 0.22rem 0.5rem;
+  min-height: 0;
   cursor: pointer;
   transition:
     color 150ms ease,
     background-color 150ms ease;
 }
 
-.mode-switch button[aria-checked="true"] {
+.chip-switch button::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 40px;
+  transform: translateY(-50%);
+}
+
+.chip-switch button[aria-checked="true"] {
   background: var(--fg);
   color: var(--bg);
+}
+
+.chip-switch button:focus-visible {
+  z-index: 1;
 }
 
 .read-size {
@@ -787,23 +809,15 @@ html[data-mode="lectura"] .editorial-pane {
     font-size: 1rem;
   }
 
-  .menu-toggle {
-    display: none;
-  }
-
-  .nav-desktop {
-    display: flex;
-  }
-
   .site-header-row {
     min-height: 48px;
   }
 
   .header-modes {
     position: absolute;
-    top: 0.55rem;
+    top: 0.7rem;
     right: var(--pad);
-    width: min(19rem, 40vw);
+    width: auto;
     margin-top: 0;
   }
 
@@ -812,7 +826,7 @@ html[data-mode="lectura"] .editorial-pane {
   }
 
   .site-header-row {
-    padding-right: calc(min(19rem, 40vw) + 0.8rem);
+    padding-right: 12.5rem;
   }
 
   .header-tools {
@@ -820,7 +834,7 @@ html[data-mode="lectura"] .editorial-pane {
   }
 
   html[data-mode="lectura"] .site-header-row {
-    padding-right: calc(min(19rem, 40vw) + 10rem);
+    padding-right: 22rem;
   }
 
   .editorial-frame {
@@ -876,9 +890,107 @@ html[data-mode="lectura"] .editorial-pane {
     --pad: 2rem;
   }
 
+  .menu-toggle {
+    display: none;
+  }
+
+  .nav-desktop {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+
+  .nav-desktop a {
+    padding: 0 0.5rem;
+  }
+
   .editorial-pane {
     padding: 2.8rem 4.25rem 4.5rem;
   }
+}
+
+.piece-tools {
+  margin: -0.8rem 0 1.4rem;
+}
+
+.pager-viewport {
+  position: relative;
+  height: min(58dvh, 30rem);
+  overflow: hidden;
+  touch-action: pan-y;
+}
+
+.pager-track {
+  display: flex;
+  height: 100%;
+  transition: transform 240ms var(--ease-out);
+}
+
+.pager-sheet {
+  flex: 0 0 100%;
+  height: 100%;
+  overflow: auto;
+  min-width: 0;
+}
+
+.pager-block + .pager-block {
+  margin-top: 0.75rem;
+}
+
+.pager-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0 0 0.75rem;
+}
+
+.pager-btn {
+  position: relative;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--fg);
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.04em;
+  padding: 0.22rem 0.55rem;
+  cursor: pointer;
+}
+
+.pager-btn::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 40px;
+  transform: translateY(-50%);
+}
+
+.pager-btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.pager-status {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.06em;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+
+.section-index {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.section-index a {
+  text-decoration: none;
+}
+
+.section-index .piece-title {
+  font-size: 1.2rem;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -886,8 +998,9 @@ html[data-mode="lectura"] .editorial-pane {
   .pressable:active,
   .nav-mobile,
   .display-title,
+  .pager-track,
   a,
-  .mode-switch button {
+  .chip-switch button {
     transition: none;
     transform: none;
   }

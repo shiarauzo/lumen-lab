@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useSyncExternalStore } from "react";
+import { ChipSwitch } from "@/components/ChipSwitch";
 
 export const MODES = [
   { id: "light", label: "Claro" },
@@ -36,24 +37,16 @@ export function applyMode(mode: Mode) {
 
 export function ModeSwitcher() {
   const mode = useSyncExternalStore(subscribe, readMode, () => "light" as Mode);
-  const onSelect = useCallback((next: Mode) => {
-    applyMode(next);
+  const onSelect = useCallback((next: string) => {
+    applyMode(next as Mode);
   }, []);
 
   return (
-    <div className="mode-switch" role="radiogroup" aria-label="Apariencia" suppressHydrationWarning>
-      {MODES.map((item) => (
-        <button
-          key={item.id}
-          type="button"
-          role="radio"
-          className="pressable"
-          aria-checked={mode === item.id}
-          onClick={() => onSelect(item.id)}
-        >
-          {item.label}
-        </button>
-      ))}
-    </div>
+    <ChipSwitch
+      label="Apariencia"
+      value={mode}
+      options={MODES}
+      onChange={onSelect}
+    />
   );
 }
