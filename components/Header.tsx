@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useId, useState } from "react";
+import { MailLink } from "@/components/ContactLinks";
 import { Logo } from "@/components/Logo";
 import { ModeSwitcher } from "@/components/ModeSwitcher";
 import { ReadingSize } from "@/components/ReadingSize";
@@ -89,6 +90,13 @@ export function Header() {
             </Link>
           );
         })}
+        <MailLink
+          className="nav-mail"
+          tabIndex={open ? 0 : -1}
+          onClick={() => setOpen(false)}
+        >
+          Sugiere un tema
+        </MailLink>
       </nav>
     </header>
   );

@@ -11,11 +11,7 @@ export default function ErrorPage({
   return (
     <main id="contenido" className="editorial-pane">
       <p className="page-kicker">Error</p>
-      <h1 className="stagger-title">
-        <span className="line">No se pudo mostrar</span>
-        <span className="line">esta página</span>
-      </h1>
-      <hr className="hairline" />
+      <h1 className="display-title">No se pudo mostrar esta página</h1>
       <p className="page-lead">
         El error está de este lado. Puedes reintentar, o volver al inicio.
       </p>

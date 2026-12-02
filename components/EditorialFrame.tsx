@@ -10,7 +10,7 @@ export function EditorialFrame({
 }) {
   return (
     <div className={compact ? "editorial-frame compact" : "editorial-frame"}>
-      <VizPanel />
+      <VizPanel variant={compact ? "contour" : "field"} />
       <div className="editorial-pane">{children}</div>
     </div>
   );

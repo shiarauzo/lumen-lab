@@ -1,3 +1,4 @@
+import { SupportLink } from "@/components/ContactLinks";
 import { SlitFigure, VideoSlot } from "@/components/Figures";
 import { ArticleJsonLd } from "@/components/JsonLd";
 import { Mdx } from "@/components/Mdx";
@@ -26,6 +27,9 @@ export function PieceView({ piece }: { piece: Piece }) {
         <Mdx source={piece.body} />
       </div>
       <Sources sources={piece.sources} />
+      <p className="piece-support">
+        <SupportLink />
+      </p>
     </article>
   );
 }

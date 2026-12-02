@@ -35,7 +35,6 @@ export default function Home() {
         ) : (
           <section>
             <StaggerTitle title={site.name} />
-            <hr className="hairline" />
             <EmptyState>Todavía no hay un artículo destacado.</EmptyState>
           </section>
         )}

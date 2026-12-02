@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { MailLink, SupportLink } from "@/components/ContactLinks";
 import { EditorialFrame } from "@/components/EditorialFrame";
 import { PageHead } from "@/components/PageHead";
 import { site } from "@/lib/site";
@@ -65,6 +66,21 @@ export default function AcercaPage() {
               Las piezas nuevas salen también en el{" "}
               <Link href="/rss.xml">feed RSS</Link>. Los ejemplos de formato no
               entran al feed.
+            </p>
+          </section>
+          <section className="callout" aria-labelledby="sugiere">
+            <h2 id="sugiere">Sugiere un tema</h2>
+            <p>
+              Si hay un texto, un paper o una pregunta que quieras que lea o
+              cubra, escríbeme a <MailLink />.
+            </p>
+          </section>
+          <section className="callout" aria-labelledby="apoya">
+            <h2 id="apoya">Apoya la revista</h2>
+            <p>
+              Lumen Lab es gratuita.{" "}
+              <SupportLink>Apoya Lumen Lab para que siga existiendo</SupportLink>{" "}
+              en Ko-fi, si puedes.
             </p>
           </section>
         </div>

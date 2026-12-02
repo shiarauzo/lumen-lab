@@ -32,7 +32,7 @@ El sitio se genera estático. Hay RSS para quien ya sigue la revista. El modo se
 
 ## 8. Diseño estético y minimalista
 
-El cromo es mínimo: cabecera, un titular, el texto. El color vive en el panel de visualización, que es decorativo y va con `aria-hidden`. En modo lectura ese panel desaparece.
+El cromo es mínimo: cabecera, un titular, el texto. El color vive en el panel de visualización, que es decorativo y va con `aria-hidden`. En modo lectura ese panel desaparece. Las secciones se separan con espacio, no con rayas.
 
 ## 9. Ayudar a reconocer, diagnosticar y recuperarse de errores
 
@@ -40,4 +40,4 @@ La página 404 dice qué pasó (la dirección no coincide) y qué hacer (inicio,
 
 ## 10. Ayuda y documentación
 
-[Acerca de](/acerca) explica qué es la revista, para quién, qué viene y cómo usar los tres modos. Este archivo documenta las decisiones de usabilidad para quien mantiene el sitio.
+[Acerca de](/acerca) explica qué es la revista, para quién, qué viene y cómo usar los tres modos. Ahí y en el pie hay un correo para sugerir temas y un enlace para apoyar la revista. Este archivo documenta las decisiones de usabilidad para quien mantiene el sitio.
