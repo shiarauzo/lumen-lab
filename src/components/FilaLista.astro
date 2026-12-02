@@ -1,0 +1,28 @@
+---
+import { fechaCorta } from "../lib/fecha";
+import Halftone from "./Halftone.astro";
+
+interface Props {
+  href: string;
+  title: string;
+  dek: string;
+  date: Date;
+  etiqueta: string;
+  autor?: string;
+  seed: string;
+}
+
+const { href, title, dek, date, etiqueta, autor = "Lumen Lab", seed } = Astro.props;
+---
+<a class="fila" href={href}>
+  <time class="mono-date" datetime={date.toISOString().slice(0, 10)}>{fechaCorta(date)}</time>
+  <div>
+    <span class="chip">{etiqueta}</span>
+    <h2>{title}</h2>
+    <p class="mono" style="text-transform:none;letter-spacing:.02em">{autor}</p>
+    <p>{dek}</p>
+  </div>
+  <div class="thumb">
+    <Halftone w={160} h={96} cell={12} seed={seed} shape="rect" accent={2} />
+  </div>
+</a>

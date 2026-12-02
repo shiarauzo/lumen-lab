@@ -1,0 +1,28 @@
+---
+import { fechaCorta } from "../lib/fecha";
+
+interface Item {
+  href: string;
+  title: string;
+  date: Date;
+}
+
+interface Props {
+  items: Item[];
+}
+
+const { items } = Astro.props;
+---
+<section class="sumario enter-5" aria-labelledby="sumario-titulo">
+  <h2 id="sumario-titulo">En esta edición</h2>
+  <ol>
+    {items.map((item, i) => (
+      <li>
+        <span class="num">{String(i + 1).padStart(2, "0")}</span>
+        <a href={item.href}>{item.title}</a>
+        <time class="mono-date" datetime={item.date.toISOString().slice(0, 10)}>{fechaCorta(item.date)}</time>
+      </li>
+    ))}
+  </ol>
+  <p class="prox">Próximamente: Explicado, Primeros pasos, Voces de la región y Laboratorio.</p>
+</section>

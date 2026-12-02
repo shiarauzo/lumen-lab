@@ -1,0 +1,97 @@
+---
+import { getCollection, render } from "astro:content";
+import Halftone from "../../components/Halftone.astro";
+import ReadingTools from "../../components/ReadingTools.astro";
+import { site } from "../../data/edicion";
+import Base from "../../layouts/Base.astro";
+import { coleccion } from "../../lib/colecciones";
+import { fechaCorta } from "../../lib/fecha";
+import { contarPalabras, minutosLectura } from "../../lib/lectura";
+import { resaltarTitulo } from "../../lib/titulo";
+
+export async function getStaticPaths() {
+  const posts = await getCollection("articulos");
+  return posts.map((post) => ({
+    params: { slug: post.id },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+const anunciado = post.data.estado === "anunciado";
+const palabras = contarPalabras(post.body ?? "");
+const minutos = anunciado ? null : minutosLectura(post.body ?? "");
+const usaPaginas = !anunciado && palabras >= 600;
+const seed = post.data.semillaArte ?? post.id;
+const fecha = fechaCorta(post.data.date);
+const meta = [
+  "ARTÍCULO",
+  fecha.toUpperCase(),
+  minutos ? `${minutos} MIN DE LECTURA` : null,
+]
+  .filter(Boolean)
+  .join(" · ");
+
+const jsonLd = anunciado
+  ? undefined
+  : {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      headline: post.data.title,
+      datePublished: post.data.date.toISOString(),
+      author: { "@type": "Organization", name: post.data.autor },
+      publisher: { "@type": "Organization", name: site.name },
+      description: post.data.dek,
+      inLanguage: "es",
+    };
+
+const publicados = (await coleccion("articulos"))
+  .filter((item) => item.data.estado === "publicado" || item.data.estado === "anunciado")
+  .sort((a, b) => a.data.date.valueOf() - b.data.date.valueOf());
+---
+<Base
+  title={post.data.title}
+  description={post.data.dek}
+  ogType="article"
+  ogImage={`/og/articulos/${post.id}.png`}
+  noindex={anunciado}
+  jsonLd={jsonLd}
+  italic
+>
+  <main id="contenido" class="wrap" style="padding-bottom:6rem">
+    <p class="crumb" style="margin-top:1.5rem"><a href="/articulos/">← Artículos</a></p>
+    <p class="mono meta-line">{meta}</p>
+    <h1 set:html={resaltarTitulo(post.data.title, post.data.titleHighlight)} />
+    <p class="dek" style="font-style:italic;margin-top:1rem">{post.data.dek}</p>
+    <p class="byline">Por {post.data.autor}</p>
+    {!anunciado && <ReadingTools paginas={usaPaginas} />}
+    <Halftone
+      class="pie-art"
+      w={1200}
+      h={500}
+      cell={16}
+      seed={seed}
+      shape="rect"
+      caption="Fig. — Campo de puntos generado a partir del título."
+    />
+    <div class="art-grid">
+      <article class="art-main prose">
+        <Content />
+        <p style="margin-top:3rem"><strong>Para seguir leyendo</strong></p>
+        <p><a href="/rss.xml">Seguir por RSS</a></p>
+      </article>
+      <aside class="art-side" aria-label="En esta edición">
+        <p class="mono">En esta edición</p>
+        <ul style="list-style:none;padding:0;margin:1rem 0 0;display:grid;gap:.75rem">
+          {publicados.map((item) => (
+            <li>
+              <a href={`/articulos/${item.id}/`}>{item.data.title}</a>
+            </li>
+          ))}
+        </ul>
+      </aside>
+    </div>
+  </main>
+</Base>
+{usaPaginas && <script src="../../scripts/paginas.ts"></script>}

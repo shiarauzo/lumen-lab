@@ -1,0 +1,52 @@
+---
+import { render } from "astro:content";
+import { coleccion } from "../../lib/colecciones";
+import ReadingTools from "../../components/ReadingTools.astro";
+import { site } from "../../data/edicion";
+import Base from "../../layouts/Base.astro";
+import { fechaCorta } from "../../lib/fecha";
+
+export async function getStaticPaths() {
+  const posts = (await coleccion("noticias")).filter(({ data }) => data.estado !== "ejemplo");
+  return posts.map((post) => ({
+    params: { slug: post.id },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+const fecha = fechaCorta(post.data.date);
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "NewsArticle",
+  headline: post.data.title,
+  datePublished: post.data.date.toISOString(),
+  author: { "@type": "Organization", name: post.data.autor },
+  publisher: { "@type": "Organization", name: site.name },
+  description: post.data.dek,
+  inLanguage: "es",
+};
+---
+<Base
+  title={post.data.title}
+  description={post.data.dek}
+  ogType="article"
+  ogImage={`/og/noticias/${post.id}.png`}
+  jsonLd={jsonLd}
+  italic
+>
+  <main id="contenido" class="wrap" style="padding-bottom:6rem">
+    <p class="crumb" style="margin-top:1.5rem"><a href="/noticias/">← Noticias</a></p>
+    <p class="mono meta-line">NOTICIA · {fecha.toUpperCase()}</p>
+    <h1 style="font-size:var(--t-h1s)">{post.data.title}</h1>
+    <p class="dek" style="margin-top:1rem">{post.data.dek}</p>
+    <p class="byline">Fuente: {post.data.fuente.nombre} — <a href={post.data.fuente.url}>{post.data.fuente.url}</a></p>
+    <ReadingTools />
+    <article class="prose" style="margin-top:2rem">
+      <Content />
+      <p style="margin-top:3rem"><strong>Para seguir leyendo</strong></p>
+      <p><a href="/rss.xml">Seguir por RSS</a></p>
+    </article>
+  </main>
+</Base>

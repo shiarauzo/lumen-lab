@@ -1,0 +1,36 @@
+---
+import { coleccion } from "../../lib/colecciones";
+import FiguraCirculos from "../../components/FiguraCirculos.astro";
+import FilaLista from "../../components/FilaLista.astro";
+import Base from "../../layouts/Base.astro";
+
+const lista = (await coleccion("noticias"))
+  .filter((p) => p.data.estado === "publicado")
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+---
+<Base title="Noticias" description="Notas cortas de tecnología y ciencia, con fuente y fecha.">
+  <main id="contenido" class="wrap" style="padding-bottom:6rem">
+    <h1 style="margin-top:2rem">Noticias</h1>
+    <p class="dek" style="margin-top:1rem;max-width:36rem">Notas cortas de tecnología y ciencia, cada una con fuente y fecha.</p>
+    {lista.length === 0 ? (
+      <div class="vacio">
+        <FiguraCirculos id="not" size={160} />
+        <p>Aún no hay noticias. Cuando salgan, cada una tendrá su fuente y su fecha.</p>
+      </div>
+    ) : (
+      <div class="lista">
+        {lista.map((item) => (
+          <FilaLista
+            href={`/noticias/${item.id}/`}
+            title={item.data.title}
+            dek={item.data.dek}
+            date={item.data.date}
+            etiqueta="Noticia"
+            autor={item.data.autor}
+            seed={item.data.semillaArte ?? item.id}
+          />
+        ))}
+      </div>
+    )}
+  </main>
+</Base>

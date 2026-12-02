@@ -1,0 +1,35 @@
+---
+interface Props {
+  paginas?: boolean;
+}
+const { paginas = false } = Astro.props;
+---
+<div class="tools" role="group" aria-label="Herramientas de lectura">
+  <button type="button" class="btn btn--mod" id="btn-lectura">Lectura</button>
+  {paginas && <button type="button" class="btn btn--mod" id="btn-paginas">Pasar páginas</button>}
+  {paginas && <p class="pager-status" id="pager-status" aria-live="polite" hidden></p>}
+  {paginas && (
+    <>
+      <button type="button" class="btn btn--mod" id="btn-prev" hidden>Anterior</button>
+      <button type="button" class="btn btn--mod" id="btn-next" hidden>Siguiente</button>
+    </>
+  )}
+</div>
+<script is:inline>
+(function () {
+  var root = document.documentElement;
+  var lectura = document.getElementById("btn-lectura");
+  function setLectura(on) {
+    if (on) root.setAttribute("data-lectura", "");
+    else root.removeAttribute("data-lectura");
+    if (lectura) {
+      lectura.textContent = on ? "Salir de lectura" : "Lectura";
+    }
+    try { localStorage.setItem("lectura", on ? "1" : "0"); } catch (e) {}
+  }
+  try { if (localStorage.getItem("lectura") === "1") setLectura(true); } catch (e) {}
+  if (lectura) lectura.addEventListener("click", function () {
+    setLectura(!root.hasAttribute("data-lectura"));
+  });
+})();
+</script>

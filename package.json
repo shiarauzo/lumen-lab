@@ -1,28 +1,27 @@
 {
   "name": "lumen-lab",
+  "type": "module",
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
-    "lint": "eslint"
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "icons": "node scripts/icons.mjs",
+    "legibilidad": "node scripts/legibilidad.mjs"
   },
   "dependencies": {
-    "gray-matter": "^4.0.3",
-    "next": "16.4.6",
-    "next-mdx-remote": "^6.0.0",
-    "react": "19.3.0",
-    "react-dom": "19.3.0"
+    "@astrojs/mdx": "^4.3.13",
+    "@astrojs/rss": "^4.0.14",
+    "@astrojs/sitemap": "^3.6.0",
+    "@resvg/resvg-js": "^2.6.2",
+    "astro": "^5.16.6",
+    "satori": "^0.18.3",
+    "sharp": "^0.34.5"
   },
   "devDependencies": {
-    "@tailwindcss/turbopack": "4.3.3",
-    "@types/node": "^20",
-    "@types/react": "^19",
-    "@types/react-dom": "^19",
-    "eslint": "^9",
-    "eslint-config-next": "16.4.6",
-    "tailwindcss": "4.3.3",
-    "typescript": "^5"
+    "@fontsource/ibm-plex-mono": "^5.2.7",
+    "@fontsource/newsreader": "^5.2.10",
+    "typescript": "^5.9.3"
   }
 }

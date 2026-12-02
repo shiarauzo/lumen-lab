@@ -1,0 +1,62 @@
+---
+import { getCollection, render } from "astro:content";
+import Halftone from "../../components/Halftone.astro";
+import ReadingTools from "../../components/ReadingTools.astro";
+import Base from "../../layouts/Base.astro";
+import { fechaCorta } from "../../lib/fecha";
+import { contarPalabras } from "../../lib/lectura";
+import { resaltarTitulo } from "../../lib/titulo";
+
+export async function getStaticPaths() {
+  const posts = await getCollection("formato");
+  return posts.map((post) => ({
+    params: { slug: post.id },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+const esNoticia = post.id.includes("noticia") || Boolean(post.data.fuente);
+const palabras = contarPalabras(post.body ?? "");
+const usaPaginas = !esNoticia && palabras >= 600;
+const fecha = fechaCorta(post.data.date);
+const etiqueta = esNoticia ? "NOTICIA" : "ARTÍCULO";
+---
+<Base
+  title={post.data.title}
+  description={post.data.dek}
+  ogType="article"
+  ogImage={`/og/formato/${post.id}.png`}
+  noindex
+  italic
+>
+  <main id="contenido" class="wrap" style="padding-bottom:6rem">
+    <p class="crumb" style="margin-top:1.5rem"><a href="/">← Portada</a></p>
+    <p class="aviso">Esto es un ejemplo de formato. No es un artículo publicado.</p>
+    <p class="mono meta-line">{etiqueta} · {fecha.toUpperCase()}</p>
+    <h1 set:html={resaltarTitulo(post.data.title, post.data.titleHighlight)} />
+    <p class="dek" style={`margin-top:1rem;${esNoticia ? "" : "font-style:italic"}`}>{post.data.dek}</p>
+    {post.data.fuente && (
+      <p class="byline">Fuente: {post.data.fuente.nombre} — <a href={post.data.fuente.url}>{post.data.fuente.url}</a></p>
+    )}
+    <p class="byline">Por {post.data.autor}</p>
+    <ReadingTools paginas={usaPaginas} />
+    {!esNoticia && (
+      <Halftone
+        class="pie-art"
+        w={1200}
+        h={500}
+        cell={16}
+        seed={post.data.semillaArte ?? post.id}
+        shape="rect"
+        caption="Fig. — Campo de puntos generado a partir del título."
+      />
+    )}
+    <article class="prose" style="margin-top:2rem">
+      <Content />
+      <p style="margin-top:3rem"><strong>Para seguir leyendo</strong></p>
+    </article>
+  </main>
+</Base>
+{usaPaginas && <script src="../../scripts/paginas.ts"></script>}
