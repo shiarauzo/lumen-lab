@@ -5,6 +5,8 @@ export const site = {
     "Revista digital de divulgación científica para América Latina. Tecnología, investigación y una sección de noticias.",
   locale: "es-419",
   lang: "es",
+  email: "hello@shiara.dev",
+  kofi: "https://ko-fi.com/shiaradesign",
 } as const;
 
 export function siteUrl(): string {
@@ -15,4 +17,8 @@ export function siteUrl(): string {
   if (vercel) return `https://${vercel.replace(/\/$/, "")}`;
 
   return "http://localhost:3000";
+}
+
+export function suggestMailto(): string {
+  return `mailto:${site.email}?subject=${encodeURIComponent("Sugerencia para Lumen Lab")}`;
 }

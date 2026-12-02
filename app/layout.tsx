@@ -63,6 +63,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
       </head>
       <body className="min-h-full">
+        <div className="grain" aria-hidden="true" />
         <SkipLink />
         <Header />
         {children}
