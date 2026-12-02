@@ -4,6 +4,7 @@ import { EmptyState, PieceCard } from "@/components/PieceCard";
 import { PageHead } from "@/components/PageHead";
 import { StaggerTitle } from "@/components/StaggerTitle";
 import { featuredPiece, hrefFor, listPieces } from "@/lib/content";
+import { SECTIONS } from "@/lib/sections";
 import { site } from "@/lib/site";
 import Link from "next/link";
 
@@ -71,6 +72,23 @@ export default function Home() {
               Todavía no hay noticias publicadas.
             </EmptyState>
           )}
+        </section>
+
+        <section className="section" aria-labelledby="secciones">
+          <h2 id="secciones" className="section-title">
+            Otras secciones
+          </h2>
+          <ul className="section-index">
+            {SECTIONS.filter((section) => section.upcoming).map((section) => (
+              <li key={section.href}>
+                <h3 className="piece-title">
+                  <Link href={section.href}>{section.label}</Link>
+                </h3>
+                <p className="piece-bajada">{section.dek}</p>
+                <p className="badge">Próximamente</p>
+              </li>
+            ))}
+          </ul>
         </section>
       </EditorialFrame>
     </main>

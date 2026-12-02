@@ -4,7 +4,7 @@ Cómo se aplican las diez heurísticas de usabilidad en el sitio.
 
 ## 1. Visibilidad del estado del sistema
 
-La navegación marca la página actual con `aria-current`. El interruptor de apariencia indica el modo en uso. Cada artículo muestra fecha y tiempo de lectura. Un error de página usa un código 404 visible; un fallo de renderizado dice que el error está del lado del sitio.
+La navegación marca la página actual con `aria-current`. El interruptor de apariencia indica el modo en uso. En un artículo, Web o Páginas dice cómo se lee el texto, y Páginas muestra el folio (por ejemplo 2 / 6). Cada artículo muestra fecha y tiempo de lectura. Un error de página usa un código 404 visible; un fallo de renderizado dice que el error está del lado del sitio.
 
 ## 2. Correspondencia con el mundo real
 
@@ -12,7 +12,7 @@ El español es latinoamericano. Los nombres siguen una revista, no un producto d
 
 ## 3. Control y libertad del usuario
 
-Hay un enlace para saltar al contenido, un menú que se cierra con Escape o con Cerrar, y tres modos para salir de cualquiera. En lectura, A A A cambia el tamaño del cuerpo (el titular y el cromo se quedan). El 404 ofrece salidas nombradas, no un callejón.
+Hay un enlace para saltar al contenido, un menú que se cierra con Escape o con Cerrar, y tres modos para salir de cualquiera. En un artículo se vuelve de Páginas a Web. En lectura, A A A cambia el tamaño del cuerpo (el titular y el cromo se quedan). El 404 ofrece salidas nombradas, no un callejón.
 
 ## 4. Consistencia y estándares
 
@@ -28,7 +28,7 @@ Los modos se llaman Claro, Oscuro y Lectura; no son solo iconos. La navegación 
 
 ## 7. Flexibilidad y eficiencia
 
-El sitio se genera estático. Hay RSS para quien ya sigue la revista. El modo se guarda en el navegador. Lectura esconde el cromo para quien quiere quedarse en el texto, y el tamaño del cuerpo es ajustable.
+El sitio se genera estático. Hay RSS para quien ya sigue la revista. El modo de apariencia y la vista Web/Páginas se guardan en el navegador. Lectura esconde el cromo para quien quiere quedarse en el texto, y el tamaño del cuerpo es ajustable. En Páginas se avanza con botones, flechas o un gesto horizontal.
 
 ## 8. Diseño estético y minimalista
 

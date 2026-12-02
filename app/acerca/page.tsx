@@ -27,8 +27,9 @@ export default function AcercaPage() {
             <p>
               Lumen Lab es una revista digital de divulgación científica para
               América Latina. El foco está en la tecnología y en cómo cambia el
-              trabajo científico. Hay una sección aparte de noticias de
-              tecnología y ciencia.
+              trabajo científico. Las secciones son Artículos, Noticias,
+              Explicado, Camino a la investigación, Voces de la región y
+              Laboratorio.
             </p>
           </section>
           <section>
@@ -53,11 +54,13 @@ export default function AcercaPage() {
           <section>
             <h2>Cómo leer</h2>
             <p>
-              Hay tres modos: claro, oscuro y lectura. Lectura es para quedarse
-              en el texto: fondo de papel, cuerpo en serif, medida más estrecha y
-              tamaño ajustable. El panel de visualización se esconde. La
-              elección se guarda en este navegador. Si no eliges nada, se usa el
-              modo claro u oscuro del sistema.
+              Hay tres modos de apariencia: claro, oscuro y lectura. Lectura es
+              para quedarse en el texto: fondo de papel, cuerpo en serif, medida
+              más estrecha y tamaño ajustable. El panel de visualización se
+              esconde. En un artículo puedes leer en vista Web (seguida) o
+              Páginas (una hoja a la vez). La elección se guarda en este
+              navegador. Si no eliges nada, se usa el modo claro u oscuro del
+              sistema y la vista Web.
             </p>
           </section>
           <section>

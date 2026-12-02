@@ -10,4 +10,8 @@ export const THEME_SCRIPT = `(function(){
   try { scale = localStorage.getItem("lumen-read-scale") || "1"; } catch (e) {}
   if (scale !== "1" && scale !== "1.125" && scale !== "1.25") scale = "1";
   root.style.setProperty("--read-scale", scale);
+  var view = "web";
+  try { view = localStorage.getItem("lumen-view") || "web"; } catch (e) {}
+  if (view !== "web" && view !== "paginas") view = "web";
+  root.setAttribute("data-view", view);
 })();`;
