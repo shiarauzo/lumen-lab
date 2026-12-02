@@ -8,11 +8,11 @@ La navegación marca la página actual con `aria-current`. El interruptor de apa
 
 ## 2. Correspondencia con el mundo real
 
-El español es latinoamericano. Los nombres siguen una revista, no un producto de software: Artículos, Noticias, bajada, *Para seguir leyendo*. Las fechas se escriben con día, mes y año. El modo lectura se parece a papel.
+El español es latinoamericano. Los nombres siguen una revista, no un producto de software: Artículos, Noticias, bajada, *Para seguir leyendo*. Las fechas se escriben en español (día, mes y año). El modo lectura se parece a papel.
 
 ## 3. Control y libertad del usuario
 
-Hay un enlace para saltar al contenido, un menú que se cierra con Escape o con Cerrar, y tres modos para salir de cualquiera. En lectura se puede agrandar o achicar el texto. El 404 ofrece salidas nombradas, no un callejón.
+Hay un enlace para saltar al contenido, un menú que se cierra con Escape o con Cerrar, y tres modos para salir de cualquiera. En lectura, A A A cambia el tamaño del cuerpo (el titular y el cromo se quedan). El 404 ofrece salidas nombradas, no un callejón.
 
 ## 4. Consistencia y estándares
 

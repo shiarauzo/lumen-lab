@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { EditorialFrame } from "@/components/EditorialFrame";
-import { MetaRow } from "@/components/MetaRow";
-import { StaggerTitle } from "@/components/StaggerTitle";
+import { PageHead } from "@/components/PageHead";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -14,13 +13,13 @@ export default function AcercaPage() {
   return (
     <main id="contenido">
       <EditorialFrame compact>
-        <p className="standfirst">
-          Revista de divulgación sobre tecnología y su efecto en la ciencia, para
-          quien empieza a investigar en América Latina.
-        </p>
-        <MetaRow kind="pagina" side="Acerca de" />
-        <StaggerTitle title="Acerca de" lines={["Acerca de"]} />
-        <hr className="hairline" />
+        <PageHead
+          kind="pagina"
+          side="Acerca de"
+          title="Acerca de"
+          lines={["Acerca de"]}
+          dek="Revista de divulgación sobre tecnología y su efecto en la ciencia, para quien empieza a investigar en América Latina."
+        />
         <div className="about-stack">
           <section>
             <h2>Qué es</h2>

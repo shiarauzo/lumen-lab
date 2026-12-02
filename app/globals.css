@@ -106,7 +106,21 @@ body {
 }
 
 html[data-mode="lectura"] body {
-  font-size: calc(1.2rem * var(--read-scale, 1));
+  font-size: calc(1.125rem * var(--read-scale, 1));
+  line-height: 1.7;
+}
+
+html[data-mode="lectura"] .editorial-pane {
+  font-size: calc(1.125rem * var(--read-scale, 1));
+}
+
+html[data-mode="lectura"] .prose,
+html[data-mode="lectura"] .standfirst,
+html[data-mode="lectura"] .page-lead,
+html[data-mode="lectura"] .about-stack,
+html[data-mode="lectura"] .piece-bajada,
+html[data-mode="lectura"] .empty {
+  font-size: 1.05em;
   line-height: 1.7;
 }
 
@@ -221,6 +235,8 @@ a {
 .nav-desktop a[aria-current="page"],
 .nav-mobile a[aria-current="page"] {
   color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 0.4em;
 }
 
 .header-tools {
@@ -238,7 +254,7 @@ a {
   color: var(--fg);
   border: 1px solid var(--line);
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.85rem;
   letter-spacing: 0.04em;
   cursor: pointer;
 }
@@ -288,7 +304,8 @@ a {
 }
 
 .read-size button[aria-pressed="true"] {
-  color: var(--fg);
+  background: var(--fg);
+  color: var(--bg);
 }
 
 .nav-mobile {
@@ -329,7 +346,7 @@ main {
 
 .viz-pane {
   position: relative;
-  height: 9.75rem;
+  height: 6.5rem;
   background: var(--viz-bg);
   overflow: hidden;
   flex-shrink: 0;
@@ -400,10 +417,8 @@ main {
 
 .meta-row {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 0.35rem 1rem;
-  align-items: baseline;
+  flex-direction: column;
+  gap: 0.25rem;
   font-family: var(--font-mono);
   font-size: 0.68rem;
   letter-spacing: 0.08em;
@@ -412,16 +427,16 @@ main {
   font-variant-numeric: tabular-nums;
 }
 
-.meta-row span:last-child {
-  text-align: right;
-  flex-shrink: 0;
+.meta-row > span:last-child {
+  white-space: nowrap;
 }
 
 .standfirst {
   max-width: var(--measure);
   font-size: 0.95rem;
   line-height: 1.55;
-  margin-bottom: 1.4rem;
+  margin-top: 1rem;
+  margin-bottom: 0;
   color: var(--fg);
 }
 
@@ -796,13 +811,7 @@ html[data-mode="lectura"] .editorial-pane {
   }
 
   html[data-mode="lectura"] .site-header-row {
-    padding-right: 0;
-  }
-
-  html[data-mode="lectura"] .header-modes {
-    position: static;
-    width: min(22rem, 100%);
-    margin-top: 0.55rem;
+    padding-right: calc(min(19rem, 40vw) + 10rem);
   }
 
   .editorial-frame {
@@ -834,6 +843,17 @@ html[data-mode="lectura"] .editorial-pane {
 
   .stagger-title .line:nth-child(2) {
     margin-left: 2.4rem;
+  }
+
+  .meta-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.35rem 1rem;
+    align-items: start;
+  }
+
+  .meta-row > span:last-child {
+    text-align: right;
   }
 
   .piece-meta {

@@ -10,17 +10,38 @@ const monthFmt = new Intl.DateTimeFormat("es-419", {
   timeZone: "UTC",
 });
 
+export function parseDay(value: string | Date): Date | null {
+  if (value instanceof Date && !Number.isNaN(value.getTime())) {
+    return new Date(
+      Date.UTC(value.getUTCFullYear(), value.getUTCMonth(), value.getUTCDate()),
+    );
+  }
+
+  const raw = String(value ?? "").trim();
+  const iso = raw.match(/^(\d{4}-\d{2}-\d{2})/)?.[1];
+  if (iso) {
+    const fromIso = new Date(`${iso}T00:00:00Z`);
+    return Number.isNaN(fromIso.getTime()) ? null : fromIso;
+  }
+
+  const parsed = new Date(raw);
+  if (Number.isNaN(parsed.getTime())) return null;
+  return new Date(
+    Date.UTC(parsed.getUTCFullYear(), parsed.getUTCMonth(), parsed.getUTCDate()),
+  );
+}
+
 export function formatDate(iso: string): string {
-  const d = new Date(`${iso}T00:00:00Z`);
-  if (Number.isNaN(d.getTime())) return iso;
-  return dateFmt.format(d);
+  const day = parseDay(iso);
+  if (!day) return "";
+  return dateFmt.format(day);
 }
 
 export function formatMetaDate(iso: string): string {
-  const d = new Date(`${iso}T00:00:00Z`);
-  if (Number.isNaN(d.getTime())) return iso;
-  const month = monthFmt.format(d).replace(".", "").replace("sept", "sep");
-  return `${month}, ${d.getUTCDate()} ${d.getUTCFullYear()}`;
+  const day = parseDay(iso);
+  if (!day) return "";
+  const month = monthFmt.format(day).replace(".", "").replace("sept", "sep");
+  return `${month}, ${day.getUTCDate()} ${day.getUTCFullYear()}`;
 }
 
 export function readingLabel(minutes: number): string {

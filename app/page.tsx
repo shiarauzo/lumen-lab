@@ -1,10 +1,9 @@
 import { EditorialFrame } from "@/components/EditorialFrame";
 import { WebsiteJsonLd } from "@/components/JsonLd";
-import { MetaRow } from "@/components/MetaRow";
 import { EmptyState, PieceCard } from "@/components/PieceCard";
+import { PageHead } from "@/components/PageHead";
 import { StaggerTitle } from "@/components/StaggerTitle";
 import { featuredPiece, hrefFor, listPieces } from "@/lib/content";
-import { readingLabel } from "@/lib/format";
 import { site } from "@/lib/site";
 import Link from "next/link";
 
@@ -19,21 +18,16 @@ export default function Home() {
       <EditorialFrame>
         {featured ? (
           <section>
-            <p className="standfirst">{featured.bajada || site.tagline}</p>
-            <MetaRow
+            <PageHead
+              kicker="En portada"
               kind={featured.kind}
               date={featured.date}
               status={featured.status}
-            />
-            <StaggerTitle
-              as="h1"
               title={featured.title}
               lines={featured.titleLines}
+              dek={featured.bajada || site.tagline}
+              readingMinutes={featured.readingMinutes}
             />
-            <p className="reading-time">
-              {readingLabel(featured.readingMinutes)}
-            </p>
-            <hr className="hairline" />
             <p className="page-lead">
               <Link href={hrefFor(featured)}>Leer esta pieza</Link>
             </p>

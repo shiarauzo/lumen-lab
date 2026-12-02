@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import { EditorialFrame } from "@/components/EditorialFrame";
-import { MetaRow } from "@/components/MetaRow";
 import { EmptyState, PieceCard } from "@/components/PieceCard";
-import { StaggerTitle } from "@/components/StaggerTitle";
+import { PageHead } from "@/components/PageHead";
 import { listPieces } from "@/lib/content";
 
 export const metadata: Metadata = {
@@ -19,12 +18,13 @@ export default function ArticulosPage() {
   return (
     <main id="contenido">
       <EditorialFrame compact>
-        <MetaRow kind="pagina" side="Artículos" />
-        <StaggerTitle title="Artículos" lines={["Artículos"]} />
-        <hr className="hairline" />
-        <p className="page-lead">
-          Piezas largas sobre tecnología y cómo cambia el trabajo científico.
-        </p>
+        <PageHead
+          kind="pagina"
+          side="Artículos"
+          title="Artículos"
+          lines={["Artículos"]}
+          dek="Piezas largas sobre tecnología y cómo cambia el trabajo científico."
+        />
 
         {proximos.length > 0 ? (
           <section className="section" aria-labelledby="proximos">
