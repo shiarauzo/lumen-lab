@@ -169,8 +169,6 @@ p { margin: 0; text-wrap: pretty; }
 .h1s { font-size: var(--t-h1s); }
 @media (min-width: 1200px) { .display { line-height: 1.02; } }
 
-.resalte { background: var(--accent); color: var(--paper); padding: 0 .14em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
-
 .btn {
   display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border: 0; border-radius: var(--radius);
   background: var(--fg); color: var(--bg); font: 400 12px/1 var(--mono); letter-spacing: .04em; text-decoration: none;

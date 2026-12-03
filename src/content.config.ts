@@ -4,7 +4,6 @@ import { glob } from "astro/loaders";
 const pieza = {
   title: z.string(),
   dek: z.string(),
-  titleHighlight: z.string().optional(),
   date: z.coerce.date(),
   edicion: z.number().default(1),
   estado: z.enum(["anunciado", "publicado", "ejemplo"]),

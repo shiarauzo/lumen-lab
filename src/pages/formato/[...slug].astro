@@ -4,7 +4,6 @@ import ReadingTools from "../../components/ReadingTools.astro";
 import Base from "../../layouts/Base.astro";
 import { fechaCorta } from "../../lib/fecha";
 import { contarPalabras } from "../../lib/lectura";
-import { resaltarTitulo } from "../../lib/titulo";
 
 export async function getStaticPaths() {
   const posts = await getCollection("formato");
@@ -35,7 +34,7 @@ const fecha = fechaCorta(post.data.date);
     <p class="meta-line">
       <time datetime={post.data.date.toISOString().slice(0, 10)}>{fecha}</time>
     </p>
-    <h1 set:html={resaltarTitulo(post.data.title, post.data.titleHighlight)} />
+    <h1>{post.data.title}</h1>
     <p class={`dek dek-lead${esNoticia ? "" : " articulo-dek"}`}>{post.data.dek}</p>
     {post.data.fuente && (
       <p class="byline">Fuente: {post.data.fuente.nombre} — <a href={post.data.fuente.url}>{post.data.fuente.url}</a></p>

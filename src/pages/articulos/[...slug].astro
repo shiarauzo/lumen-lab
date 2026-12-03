@@ -5,7 +5,6 @@ import { site } from "../../data/edicion";
 import Base from "../../layouts/Base.astro";
 import { fechaCorta } from "../../lib/fecha";
 import { contarPalabras, minutosLectura } from "../../lib/lectura";
-import { resaltarTitulo } from "../../lib/titulo";
 
 export async function getStaticPaths() {
   const posts = await getCollection("articulos");
@@ -51,7 +50,7 @@ const jsonLd = anunciado
       <time datetime={post.data.date.toISOString().slice(0, 10)}>{fecha}</time>
       {minutos ? `, ${minutos} min de lectura` : ""}
     </p>
-    <h1 set:html={resaltarTitulo(post.data.title, post.data.titleHighlight)} />
+    <h1>{post.data.title}</h1>
     <p class="dek dek-lead articulo-dek">{post.data.dek}</p>
     {!anunciado && <ReadingTools paginas={usaPaginas} />}
     <article class="prose">

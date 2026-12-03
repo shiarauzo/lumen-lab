@@ -1,7 +1,6 @@
 ---
 title: De un proyecto de computación a una maestría en investigación
 dek: Las preguntas que aparecen cuando el trabajo deja de ser un proyecto y pasa a ser investigación.
-titleHighlight: maestría
 date: 2026-12-27
 edicion: 1
 estado: anunciado
