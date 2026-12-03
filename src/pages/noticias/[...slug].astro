@@ -36,17 +36,17 @@ const jsonLd = {
   jsonLd={jsonLd}
   italic
 >
-  <main id="contenido" class="wrap" style="padding-bottom:6rem">
-    <p class="crumb" style="margin-top:1.5rem"><a href="/noticias/">← Noticias</a></p>
-    <p class="mono meta-line">NOTICIA · {fecha.toUpperCase()}</p>
-    <h1 style="font-size:var(--t-h1s)">{post.data.title}</h1>
-    <p class="dek" style="margin-top:1rem">{post.data.dek}</p>
+  <main id="contenido" class="wrap articulo">
+    <p class="crumb"><a href="/noticias/">← Noticias</a></p>
+    <p class="meta-line">
+      <time datetime={post.data.date.toISOString().slice(0, 10)}>{fecha}</time>
+    </p>
+    <h1 class="h1s">{post.data.title}</h1>
+    <p class="dek dek-lead">{post.data.dek}</p>
     <p class="byline">Fuente: {post.data.fuente.nombre} — <a href={post.data.fuente.url}>{post.data.fuente.url}</a></p>
     <ReadingTools />
-    <article class="prose" style="margin-top:2rem">
+    <article class="prose">
       <Content />
-      <p style="margin-top:3rem"><strong>Para seguir leyendo</strong></p>
-      <p><a href="/rss.xml">Seguir por RSS</a></p>
     </article>
   </main>
 </Base>

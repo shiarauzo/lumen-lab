@@ -1,34 +1,18 @@
 ---
-import FiguraCirculos from "../components/FiguraCirculos.astro";
 import { site } from "../data/edicion";
 import Base from "../layouts/Base.astro";
 ---
-<Base title="Acerca de" description="Qué es Lumen Lab, para quién se escribe y cómo leerla.">
-  <main id="contenido" class="wrap" style="padding-bottom:6rem">
-    <div class="acerca-hero" style="margin-top:2rem">
-      <h1>Acerca de Lumen Lab</h1>
-      <FiguraCirculos id="acerca" size={240} />
-    </div>
+<Base title="Acerca de" description="Qué es Lumen Lab y para quién se escribe.">
+  <main id="contenido" class="wrap pagina">
+    <h1>Acerca de Lumen Lab</h1>
 
     <section class="acerca-block">
       <h2>Qué es</h2>
-      <p>Lumen Lab es una revista digital y gratuita. Cuenta cómo la tecnología cambia el trabajo científico. Se escribe en español claro para toda Latinoamérica.</p>
+      <p>Lumen Lab es una revista digital. Cuenta cómo la tecnología cambia el trabajo científico. Se escribe en español claro para toda Latinoamérica.</p>
     </section>
     <section class="acerca-block">
       <h2>Para quién</h2>
       <p>Para quien tiene formación técnica y empieza a investigar. Computación, ingeniería o datos. Se piensa desde Perú, Colombia, Chile y el resto de la región.</p>
-    </section>
-    <section class="acerca-block">
-      <h2>Qué vas a encontrar</h2>
-      <p>Artículos largos. Noticias breves, con fuente y fecha. Más secciones van a llegar.</p>
-    </section>
-    <section class="acerca-block puntos pasos" aria-labelledby="como-leer">
-      <h2 id="como-leer">Cómo leer</h2>
-      <ol>
-        <li>Usa Claro u Oscuro si te cansa la vista.</li>
-        <li>Usa Lectura para quitar todo menos el texto.</li>
-        <li>Usa Pasar páginas si prefieres leer como en una revista.</li>
-      </ol>
     </section>
     <section class="acerca-block">
       <h2>Primer artículo</h2>
@@ -40,31 +24,7 @@ import Base from "../layouts/Base.astro";
     </section>
     <section class="acerca-block">
       <h2>Apoya la revista</h2>
-      <p>Lumen Lab es gratuita. Si puedes, <a href={site.kofi} rel="noopener noreferrer">apóyala en Ko-fi</a> para que siga existiendo.</p>
+      <p>Si puedes, <a href={site.kofi} rel="noopener noreferrer">apóyala en Ko-fi</a> para que siga existiendo.</p>
     </section>
-
-    <div class="cols-mono">
-      <div>
-        <h2>Secciones</h2>
-        <ul>
-          <li><a href="/articulos/">Artículos</a></li>
-          <li><a href="/noticias/">Noticias</a></li>
-        </ul>
-      </div>
-      <div>
-        <h2>Revista</h2>
-        <ul>
-          <li><a href="/acerca/">Acerca de</a></li>
-          <li><a href="/rss.xml">RSS</a></li>
-        </ul>
-      </div>
-      <div>
-        <h2>Contacto</h2>
-        <ul>
-          <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
-          <li><a href={site.kofi} rel="noopener noreferrer">Ko-fi</a></li>
-        </ul>
-      </div>
-    </div>
   </main>
 </Base>

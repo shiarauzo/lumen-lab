@@ -1,11 +1,8 @@
 ---
 import { coleccion } from "../lib/colecciones";
-import BandaNegra from "../components/BandaNegra.astro";
-import Halftone from "../components/Halftone.astro";
-import Logo from "../components/Logo.astro";
-import Sumario from "../components/Sumario.astro";
-import { edicion, site } from "../data/edicion";
+import { site } from "../data/edicion";
 import Base from "../layouts/Base.astro";
+import { fechaCorta } from "../lib/fecha";
 import { resaltarTitulo } from "../lib/titulo";
 
 const articulos = await coleccion("articulos");
@@ -16,11 +13,7 @@ const anunciados = articulos
   .filter((p) => p.data.estado === "anunciado")
   .sort((a, b) => a.data.date.valueOf() - b.data.date.valueOf());
 
-const hayPublicados = publicados.length > 0;
-const destacado = hayPublicados ? publicados[0] : anunciados[0];
-const sumarioItems = hayPublicados
-  ? publicados.map((p) => ({ href: `/articulos/${p.id}/`, title: p.data.title, date: p.data.date }))
-  : anunciados.map((p) => ({ href: `/articulos/${p.id}/`, title: p.data.title, date: p.data.date }));
+const destacado = publicados[0] ?? anunciados[0];
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -32,62 +25,20 @@ const jsonLd = {
 };
 ---
 <Base jsonLd={jsonLd}>
-  <main id="contenido" class="grano">
-    <div class="wrap">
-      <p class="mono enter-1" style="margin-top:1.5rem">N.º 01 · Diciembre 2026 · Revista digital · Gratis</p>
-      <div class="masthead enter-2">
-        <h1 aria-label="Lumen Lab">
-          <Logo decorative class="logo" />
-        </h1>
-        <p class="dek">{site.bajada}</p>
-      </div>
-    </div>
-
-    {destacado && (
-      <div class="wrap">
-        <section class="destacado barra enter-3" aria-labelledby="destacado-titulo">
-          <div>
-            {hayPublicados ? (
-              <p class="chip">Destacado</p>
-            ) : (
-              <p class="chip">Destacado · Se publica el 27 dic 2026</p>
-            )}
-            <h2 class="display" id="destacado-titulo" set:html={resaltarTitulo(destacado.data.title, destacado.data.titleHighlight)} />
-            <p class="dek">{destacado.data.dek}</p>
-            {hayPublicados ? (
-              <a class="btn btn--acento" href={`/articulos/${destacado.id}/`}>Leer artículo</a>
-            ) : (
-              <a class="btn btn--acento" href="/rss.xml">Seguir por RSS</a>
-            )}
-          </div>
-          <Halftone
-            class="enter-4"
-            w={400}
-            h={400}
-            cell={16}
-            seed={destacado.data.semillaArte ?? destacado.id}
-            shape="disc"
-            caption="Fig. — Campo de puntos generado a partir del título."
-            vertical="EDICIÓN 01 · DIC 2026"
-          />
+  <main id="contenido">
+    <div class="wrap portada">
+      <p class="lema">{site.bajada}</p>
+      {destacado && (
+        <section class="destacado" aria-labelledby="destacado-titulo">
+          <h2 class="display" id="destacado-titulo">
+            <a href={`/articulos/${destacado.id}/`} set:html={resaltarTitulo(destacado.data.title, destacado.data.titleHighlight)} />
+          </h2>
+          <p class="dek">{destacado.data.dek}</p>
+          <time class="mono-date" datetime={destacado.data.date.toISOString().slice(0, 10)}>
+            {fechaCorta(destacado.data.date)}
+          </time>
         </section>
-        <Sumario items={sumarioItems} />
-      </div>
-    )}
-
-    <BandaNegra />
-
-    <div class="wrap">
-      <div class="modulos">
-        <section class="modulo puntos">
-          <h2>¿Hay algo que debamos leer o cubrir?</h2>
-          <p><a href={`mailto:${site.email}`}>Escribe a {site.email}</a></p>
-        </section>
-        <section class="modulo puntos">
-          <h2>Apoya la revista</h2>
-          <p><a href={site.kofi} rel="noopener noreferrer">Apoya en Ko-fi</a> para que siga existiendo.</p>
-        </section>
-      </div>
+      )}
     </div>
   </main>
 </Base>

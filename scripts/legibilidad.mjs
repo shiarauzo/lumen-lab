@@ -4,8 +4,8 @@ const texts = {
   interfaz: [
     "Revista digital de divulgación científica para Latinoamérica.",
     "Ciencia y tecnología en español claro, para quien empieza a investigar.",
-    "Aún no hay artículos publicados. El primero sale el 27 de diciembre de 2026. Puedes seguir la revista por RSS.",
-    "Aún no hay noticias. Cuando salgan, cada una tendrá su fuente y su fecha.",
+    "Aún no hay artículos publicados. El primero sale el 27 de diciembre de 2026.",
+    "Aún no hay noticias.",
     "No encontramos esta página. Puede que el enlace esté mal escrito o que la página ya no exista.",
   ],
   acerca: readFileSync(new URL("../src/pages/acerca.astro", import.meta.url), "utf8")

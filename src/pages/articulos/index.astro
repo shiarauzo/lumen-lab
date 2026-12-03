@@ -1,6 +1,5 @@
 ---
 import { coleccion } from "../../lib/colecciones";
-import FiguraCirculos from "../../components/FiguraCirculos.astro";
 import FilaLista from "../../components/FilaLista.astro";
 import Base from "../../layouts/Base.astro";
 
@@ -9,14 +8,11 @@ const lista = (await coleccion("articulos"))
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 ---
 <Base title="Artículos" description="Artículos de Lumen Lab sobre tecnología y el trabajo científico.">
-  <main id="contenido" class="wrap" style="padding-bottom:6rem">
-    <h1 style="margin-top:2rem">Artículos</h1>
-    <p class="dek" style="margin-top:1rem;max-width:36rem">Textos largos sobre tecnología y cómo cambia el trabajo científico.</p>
+  <main id="contenido" class="wrap pagina">
+    <h1>Artículos</h1>
+    <p class="dek intro">Textos largos sobre tecnología y cómo cambia el trabajo científico.</p>
     {lista.length === 0 ? (
-      <div class="vacio">
-        <FiguraCirculos id="art" size={160} />
-        <p>Aún no hay artículos publicados. El primero sale el 27 de diciembre de 2026. Puedes seguir la revista por <a href="/rss.xml">RSS</a>.</p>
-      </div>
+      <p class="vacio">Aún no hay artículos publicados. El primero sale el 27 de diciembre de 2026.</p>
     ) : (
       <div class="lista">
         {lista.map((item) => (
@@ -25,9 +21,6 @@ const lista = (await coleccion("articulos"))
             title={item.data.title}
             dek={item.data.dek}
             date={item.data.date}
-            etiqueta="Artículo"
-            autor={item.data.autor}
-            seed={item.data.semillaArte ?? item.id}
           />
         ))}
       </div>
