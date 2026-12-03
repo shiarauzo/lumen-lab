@@ -24,7 +24,8 @@ const jsonLd = {
 };
 ---
 <Base jsonLd={jsonLd} italic>
-  <main id="contenido">
+  <main id="contenido" class="portada-main">
+    <div class="portada-grano" aria-hidden="true"></div>
     <div class="wrap portada">
       <p class="lema">{site.bajada}</p>
       {destacado && (
@@ -41,3 +42,4 @@ const jsonLd = {
     </div>
   </main>
 </Base>
+<script src="../scripts/portada-grano.ts"></script>

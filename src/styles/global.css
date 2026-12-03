@@ -179,7 +179,51 @@ p { margin: 0; text-wrap: pretty; }
 .btn--mod { background: var(--module); color: var(--fg); }
 .theme-btn { min-width: 36px; flex-shrink: 0; white-space: nowrap; }
 
-.portada { padding-top: 2rem; padding-bottom: 6rem; }
+.portada-main {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.portada-grano {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image: url("/portada-grano.svg");
+  background-repeat: repeat;
+  mix-blend-mode: multiply;
+  opacity: .45;
+}
+:root[data-theme="dark"] .portada-grano {
+  background-image: url("/portada-grano-oscuro.svg");
+  mix-blend-mode: screen;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .portada-grano {
+    background-image: url("/portada-grano-oscuro.svg");
+    mix-blend-mode: screen;
+  }
+}
+@supports (animation-timeline: scroll()) {
+  .portada-grano {
+    animation: portada-grano-fade linear both;
+    animation-timeline: scroll();
+    animation-range: 0 40vh;
+  }
+}
+@keyframes portada-grano-fade {
+  from { opacity: .45; }
+  to { opacity: 0; }
+}
+.wrap.portada {
+  position: relative;
+  z-index: 1;
+  width: min(100%, calc(40rem + 2 * var(--pad-x)));
+  padding-top: 2rem;
+  padding-bottom: 2rem;
+  text-align: left;
+}
 .lema { color: var(--fg-2); max-width: var(--measure); }
 .destacado { margin-top: 3rem; max-width: 40rem; }
 .destacado .mono-date { display: block; }
@@ -271,6 +315,7 @@ html[data-paginas] .prose {
 @media (prefers-reduced-motion: reduce) {
   .btn { transition: none; }
   a { transition: none; }
+  .portada-grano { animation: none; }
   @view-transition { navigation: none; }
 }
 
