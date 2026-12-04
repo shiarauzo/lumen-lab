@@ -1,0 +1,30 @@
+---
+import Logo from "./Logo.astro";
+import ThemeToggle from "./ThemeToggle.astro";
+
+const path = Astro.url.pathname;
+const items = [
+  { href: "/articulos/", label: "Artículos" },
+  { href: "/noticias/", label: "Noticias" },
+  { href: "/acerca/", label: "Acerca de" },
+];
+
+function current(href: string) {
+  return path === href || path.startsWith(href);
+}
+---
+<header class="site-header">
+  <div class="wrap header-bar">
+    <a class="logo-link" href="/" aria-label="Lumen Lab">
+      <Logo decorative />
+    </a>
+    <nav class="nav-main" aria-label="Principal">
+      {items.map((item) => (
+        <a href={item.href} aria-current={current(item.href) ? "page" : undefined}>{item.label}</a>
+      ))}
+    </nav>
+    <div class="header-theme">
+      <ThemeToggle />
+    </div>
+  </div>
+</header>

@@ -1,0 +1,30 @@
+---
+import { site } from "../data/edicion";
+import Base from "../layouts/Base.astro";
+---
+<Base title="Acerca de" description="Qué es Lumen Lab y para quién se escribe.">
+  <main id="contenido" class="wrap pagina">
+    <h1>Acerca de Lumen Lab</h1>
+
+    <section class="acerca-block">
+      <h2>Qué es</h2>
+      <p>Lumen Lab es una revista digital. Cuenta cómo la tecnología cambia el trabajo científico. Se escribe en español claro para toda Latinoamérica.</p>
+    </section>
+    <section class="acerca-block">
+      <h2>Para quién</h2>
+      <p>Para quien tiene formación técnica y empieza a investigar. Computación, ingeniería o datos. Se piensa desde Perú, Colombia, Chile y el resto de la región.</p>
+    </section>
+    <section class="acerca-block">
+      <h2>Primer artículo</h2>
+      <p>Sale el 27 de diciembre de 2026.</p>
+    </section>
+    <section class="acerca-block">
+      <h2>Escribe</h2>
+      <p>¿Hay un texto, un paper o una pregunta que debamos leer o cubrir? Escribe a <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+    </section>
+    <section class="acerca-block">
+      <h2>Apoya la revista</h2>
+      <p>Si puedes, <a href={site.kofi} rel="noopener noreferrer">apóyala en Ko-fi</a> para que siga existiendo.</p>
+    </section>
+  </main>
+</Base>

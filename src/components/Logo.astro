@@ -1,0 +1,20 @@
+---
+import full from "../assets/lumen-lab-logo.svg?raw";
+import mark from "../assets/lumen-lab-mark.svg?raw";
+
+interface Props {
+  variant?: "full" | "mark";
+  decorative?: boolean;
+  class?: string;
+}
+
+const { variant = "full", decorative = false, class: className = "logo" } = Astro.props;
+let svg = variant === "mark" ? mark : full;
+if (decorative) {
+  svg = svg
+    .replace('role="img"', 'role="presentation"')
+    .replace('aria-label="Lumen Lab"', 'aria-hidden="true"')
+    .replace("<title>Lumen Lab</title>", "");
+}
+---
+<span class={className} set:html={svg} />

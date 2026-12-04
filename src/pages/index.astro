@@ -1,0 +1,45 @@
+---
+import { coleccion } from "../lib/colecciones";
+import { site } from "../data/edicion";
+import Base from "../layouts/Base.astro";
+import { fechaCorta } from "../lib/fecha";
+
+const articulos = await coleccion("articulos");
+const publicados = articulos
+  .filter((p) => p.data.estado === "publicado")
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const anunciados = articulos
+  .filter((p) => p.data.estado === "anunciado")
+  .sort((a, b) => a.data.date.valueOf() - b.data.date.valueOf());
+
+const destacado = publicados[0] ?? anunciados[0];
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: site.name,
+  url: site.url,
+  description: site.description,
+  inLanguage: "es",
+};
+---
+<Base jsonLd={jsonLd} italic>
+  <main id="contenido" class="portada-main">
+    <div class="portada-grano" aria-hidden="true"></div>
+    <div class="wrap portada">
+      <p class="lema">{site.bajada}</p>
+      {destacado && (
+        <section class="destacado" aria-labelledby="destacado-titulo">
+          <time class="mono-date" datetime={destacado.data.date.toISOString().slice(0, 10)}>
+            {fechaCorta(destacado.data.date)}
+          </time>
+          <h2 class="display" id="destacado-titulo">
+            <a href={`/articulos/${destacado.id}/`}>{destacado.data.title}</a>
+          </h2>
+          <p class="dek articulo-dek">{destacado.data.dek}</p>
+        </section>
+      )}
+    </div>
+  </main>
+</Base>
+<script src="../scripts/portada-grano.ts"></script>

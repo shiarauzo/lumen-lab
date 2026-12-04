@@ -1,0 +1,61 @@
+---
+import { getCollection, render } from "astro:content";
+import ReadingTools from "../../components/ReadingTools.astro";
+import { site } from "../../data/edicion";
+import Base from "../../layouts/Base.astro";
+import { fechaCorta } from "../../lib/fecha";
+import { contarPalabras, minutosLectura } from "../../lib/lectura";
+
+export async function getStaticPaths() {
+  const posts = await getCollection("articulos");
+  return posts.map((post) => ({
+    params: { slug: post.id },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+const anunciado = post.data.estado === "anunciado";
+const palabras = contarPalabras(post.body ?? "");
+const minutos = anunciado ? null : minutosLectura(post.body ?? "");
+const usaPaginas = !anunciado && palabras >= 600;
+const fecha = fechaCorta(post.data.date);
+
+const jsonLd = anunciado
+  ? undefined
+  : {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      headline: post.data.title,
+      datePublished: post.data.date.toISOString(),
+      author: { "@type": "Organization", name: post.data.autor },
+      publisher: { "@type": "Organization", name: site.name },
+      description: post.data.dek,
+      inLanguage: "es",
+    };
+---
+<Base
+  title={post.data.title}
+  description={post.data.dek}
+  ogType="article"
+  ogImage={`/og/articulos/${post.id}.png`}
+  noindex={anunciado}
+  jsonLd={jsonLd}
+  italic
+>
+  <main id="contenido" class="wrap articulo">
+    <p class="crumb"><a href="/articulos/">← Artículos</a></p>
+    <p class="meta-line">
+      <time datetime={post.data.date.toISOString().slice(0, 10)}>{fecha}</time>
+      {minutos ? `, ${minutos} min de lectura` : ""}
+    </p>
+    <h1>{post.data.title}</h1>
+    <p class="dek dek-lead articulo-dek">{post.data.dek}</p>
+    {!anunciado && <ReadingTools paginas={usaPaginas} />}
+    <article class="prose">
+      <Content />
+    </article>
+  </main>
+</Base>
+{usaPaginas && <script src="../../scripts/paginas.ts"></script>}

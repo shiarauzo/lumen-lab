@@ -1,0 +1,19 @@
+---
+import { fechaCorta } from "../lib/fecha";
+
+interface Props {
+  href: string;
+  title: string;
+  dek: string;
+  date: Date;
+}
+
+const { href, title, dek, date } = Astro.props;
+---
+<a class="fila" href={href}>
+  <time class="mono-date" datetime={date.toISOString().slice(0, 10)}>{fechaCorta(date)}</time>
+  <div>
+    <h2>{title}</h2>
+    <p>{dek}</p>
+  </div>
+</a>
