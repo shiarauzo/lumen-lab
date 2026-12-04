@@ -8,7 +8,7 @@ if (!grano) {
 } else {
   const paint = () => {
     const range = Math.max(160, window.innerHeight * 0.4);
-    grano.style.opacity = String(Math.max(0, 0.45 * (1 - window.scrollY / range)));
+    grano.style.opacity = String(Math.max(0, 1 - window.scrollY / range));
   };
   paint();
   window.addEventListener("scroll", paint, { passive: true });

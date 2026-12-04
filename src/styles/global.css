@@ -193,7 +193,25 @@ p { margin: 0; text-wrap: pretty; }
   background-image: url("/portada-grano.svg");
   background-repeat: repeat;
   mix-blend-mode: multiply;
-  opacity: .45;
+  opacity: 1;
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    #000 0%,
+    rgba(0, 0, 0, .85) 18%,
+    rgba(0, 0, 0, .42) 38%,
+    rgba(0, 0, 0, .16) 62%,
+    rgba(0, 0, 0, .04) 82%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    #000 0%,
+    rgba(0, 0, 0, .85) 18%,
+    rgba(0, 0, 0, .42) 38%,
+    rgba(0, 0, 0, .16) 62%,
+    rgba(0, 0, 0, .04) 82%,
+    transparent 100%
+  );
 }
 :root[data-theme="dark"] .portada-grano {
   background-image: url("/portada-grano-oscuro.svg");
@@ -213,7 +231,7 @@ p { margin: 0; text-wrap: pretty; }
   }
 }
 @keyframes portada-grano-fade {
-  from { opacity: .45; }
+  from { opacity: 1; }
   to { opacity: 0; }
 }
 .wrap.portada {
