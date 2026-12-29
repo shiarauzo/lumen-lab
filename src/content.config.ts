@@ -13,6 +13,7 @@ const pieza = {
     .array(z.object({ nombre: z.string(), url: z.string().optional() }))
     .optional(),
   semillaArte: z.string().optional(),
+  destacado: z.boolean().optional(),
 };
 
 const articulos = defineCollection({
