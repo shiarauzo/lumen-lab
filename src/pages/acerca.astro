@@ -2,25 +2,50 @@
 import { site } from "../data/edicion";
 import Base from "../layouts/Base.astro";
 ---
-<Base title="Acerca de" description="Qué es Lumen Lab y para quién se escribe.">
+<Base title="Acerca de" description="Qué es Lumen Lab, para quién escribimos y qué tipo de textos publicamos.">
   <main id="contenido" class="wrap pagina">
     <h1>Acerca de Lumen Lab</h1>
 
     <section class="acerca-block">
       <h2>Qué es</h2>
-      <p>Lumen Lab es una revista digital. Cuenta cómo la tecnología cambia el trabajo científico. Se escribe en español claro para toda Latinoamérica.</p>
+      <p>Lumen Lab es una revista digital gratuita de divulgación científica para Latinoamérica. Escribimos sobre cómo la tecnología cambia la forma de hacer ciencia: desde la inteligencia artificial que acelera un experimento hasta las herramientas que usas para leer, escribir y publicar tu primera investigación. Todo en español claro.</p>
     </section>
+
     <section class="acerca-block">
-      <h2>Para quién</h2>
-      <p>Para quien tiene formación técnica y empieza a investigar. Computación, ingeniería o datos. Se piensa desde Perú, Colombia, Chile y el resto de la región.</p>
+      <h2>Para quién escribimos</h2>
+      <p>Para ti, si tienes formación técnica (computación, ingeniería, datos o un área cuantitativa) y estás empezando a investigar. Pensamos en quienes estudian y trabajan en Perú, Colombia, Chile y el resto de la región, donde la orientación para dar ese paso no siempre llega con facilidad.</p>
     </section>
+
+    <section class="acerca-block">
+      <h2>Qué publicamos</h2>
+      <p><a href="/articulos/"><strong>Artículos</strong></a>. Piezas de fondo sobre la tecnología y su impacto en la ciencia. También guías prácticas para tus primeros pasos en investigación. Por ejemplo, <a href="/articulos/como-leer-un-paper/">cómo leer un paper</a>, <a href="/articulos/primer-preprint-arxiv/">cómo subir tu primer preprint</a> o <a href="/articulos/maestria-investigacion-bishops/">cómo elegir una maestría de investigación</a>.</p>
+      <p><a href="/noticias/"><strong>Noticias</strong></a>. Avances recientes de ciencia y tecnología explicados en pocos minutos, siempre con el enlace a la fuente original.</p>
+      <p><strong>Mirada regional.</strong> En cada texto nos preguntamos qué significa ese tema para quienes investigan desde Latinoamérica.</p>
+    </section>
+
+    <section class="acerca-block">
+      <h2>Cómo trabajamos</h2>
+      <ol class="acerca-lista">
+        <li>Cada dato está verificado en una fuente primaria y citado en formato APA.</li>
+        <li>Las imágenes son reales, con su fuente y su licencia. No usamos imágenes generadas con inteligencia artificial.</li>
+        <li>Separamos lo que está demostrado de lo que todavía es una hipótesis.</li>
+        <li>Escribimos textos breves, pensados para leerse con calma también en el celular.</li>
+      </ol>
+    </section>
+
+    <section class="acerca-block">
+      <h2>Quién la hace</h2>
+      <p>Lumen Lab la edita Shiara Arauzo, ingeniera de software egresada de la UPC.</p>
+    </section>
+
     <section class="acerca-block">
       <h2>Escribe</h2>
-      <p>¿Hay un texto, un paper o una pregunta que debamos leer o cubrir? Escribe a <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+      <p>¿Hay un texto, un paper o una pregunta que debamos leer o cubrir? ¿Investigas en la región y quieres contar tu trabajo? Escribe a <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
     </section>
+
     <section class="acerca-block">
       <h2>Apoya la revista</h2>
-      <p>Si puedes, <a href={site.kofi} rel="noopener noreferrer">apóyala en Ko-fi</a> para que siga existiendo.</p>
+      <p>La revista es gratuita y seguirá siéndolo. Si puedes, apóyala en <a href={site.kofi} rel="noopener noreferrer">Ko-fi</a> para que siga existiendo.</p>
     </section>
   </main>
 </Base>

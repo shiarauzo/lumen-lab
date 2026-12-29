@@ -531,9 +531,31 @@ html[data-portada] .logo-link svg { height: 40px; }
 .articulo-dek { font-style: italic; }
 .byline { margin-top: 1rem; color: var(--fg-2); overflow-wrap: anywhere; }
 
-.acerca-block { margin-top: 3rem; max-width: var(--measure); }
+.acerca-block { margin-top: 3rem; max-width: var(--measure); overflow-wrap: anywhere; }
 .acerca-block h2 { margin-bottom: 1rem; }
-.acerca-block p + p { margin-top: 1rem; }
+.acerca-block p + p { margin-top: 1.15rem; }
+.acerca-lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+  counter-reset: acerca;
+}
+.acerca-lista li {
+  display: grid;
+  grid-template-columns: 1.5rem minmax(0, 1fr);
+  gap: .75rem;
+  align-items: start;
+  counter-increment: acerca;
+}
+.acerca-lista li::before {
+  content: counter(acerca);
+  font: 400 12px/1.65 var(--mono);
+  letter-spacing: .04em;
+  color: var(--accent);
+}
 
 .err { padding: 4rem 0 6rem; }
 .err-num { font: 400 4rem/1 var(--mono); color: var(--fg-2); }
