@@ -15,6 +15,7 @@ interface Props {
   jsonLd?: Record<string, unknown>;
   italic?: boolean;
   articulo?: boolean;
+  portada?: boolean;
 }
 
 const {
@@ -27,6 +28,7 @@ const {
   jsonLd,
   italic = false,
   articulo = false,
+  portada = false,
 } = Astro.props;
 
 const url = new URL(canonical ?? Astro.url.pathname, site.url).href;
@@ -34,7 +36,7 @@ const og = new URL(ogImage, site.url).href;
 const fullTitle = title.includes("Lumen Lab") ? title : `${title} · Lumen Lab`;
 ---
 <!doctype html>
-<html lang="es" data-italic={italic ? "" : undefined} data-articulo={articulo ? "" : undefined}>
+<html lang="es" data-italic={italic ? "" : undefined} data-articulo={articulo ? "" : undefined} data-portada={portada ? "" : undefined}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -67,6 +69,7 @@ const fullTitle = title.includes("Lumen Lab") ? title : `${title} · Lumen Lab`;
     <script type="speculationrules">{"prerender":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}</script>
   </head>
   <body>
+    {portada && <div class="portada-grano" aria-hidden="true"></div>}
     <a class="skip" href="#contenido">Saltar al contenido</a>
     {articulo && <LeerBar />}
     <Header />

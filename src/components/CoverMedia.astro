@@ -16,7 +16,6 @@ const { title, figura, titulo = false, mini = false } = Astro.props;
     class:list={["home-tipo", { "home-tipo--mini": mini, "home-tipo--titulo": titulo }]}
     aria-hidden={titulo ? undefined : true}
   >
-    <span class="home-tipo-grano" aria-hidden="true"></span>
     {titulo && <h2>{title}</h2>}
   </div>
 )}
