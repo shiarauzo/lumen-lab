@@ -34,7 +34,7 @@ Una de las pruebas fue con organoides dispersos de vías respiratorias de ratón
 
 ## Cómo siguió la división celular
 
-EIMS también observó células tumorales durante 12 horas. Ante señales previas a la mitosis, o división celular, redujo el intervalo entre capturas de diez a tres minutos (Huang et al., 2026b).
+EIMS también observó células tumorales durante 12 horas. Ante señales previas a la mitosis (división celular), redujo el intervalo entre capturas de diez a tres minutos (Huang et al., 2026b).
 
 ## Límites y uso en la región
 

@@ -25,9 +25,9 @@ Al terminar, pregúntate qué aporta el paper y si sus supuestos parecen válido
 
 ## Segunda pasada: revisa ideas y evidencia
 
-Lee con más cuidado, omitiendo detalles como las demostraciones. Anota las ideas principales y los términos que no entiendas, y presta especial atención a las figuras y las tablas (Keshav, 2016).
+Lee con más cuidado, omitiendo detalles como las demostraciones. Anota las ideas principales y los términos que no entiendas. Presta especial atención a las figuras y las tablas (Keshav, 2016).
 
-En la Figura 1, el codificador (izquierda) convierte la entrada en vectores, o listas de números. El decodificador (derecha) los usa para generar la salida, un elemento a la vez (Vaswani et al., 2017).
+En la Figura 1, el codificador (izquierda) convierte la entrada en vectores (listas de números). El decodificador (derecha) los usa para generar la salida, un elemento a la vez (Vaswani et al., 2017).
 
 **Figura 1**
 
@@ -59,7 +59,7 @@ Al terminar, intenta explicar a otra persona la idea central y su evidencia (Kes
 
 Si necesitas comprender todo el paper, reconstruye mentalmente el estudio con los mismos supuestos de los autores. Compara tu versión con el original para encontrar aportes y fallas (Keshav, 2016).
 
-Por ejemplo, podrías programar solo la ecuación 1 para una frase corta. No necesitas repetir el entrenamiento completo: el modelo grande se entrenó durante 3,5 días en ocho GPU, o unidades de procesamiento gráfico (Vaswani et al., 2017).
+Por ejemplo, podrías programar solo la ecuación 1 para una frase corta. No necesitas repetir el entrenamiento completo: el modelo grande se entrenó durante 3,5 días en ocho GPU (unidades de procesamiento gráfico) (Vaswani et al., 2017).
 
 ## Busca límites e inconsistencias
 

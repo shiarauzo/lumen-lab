@@ -27,7 +27,7 @@ Si tu trabajo podría patentarse, consulta antes con la oficina de transferencia
 
 ## Consigue el aval
 
-Antes de tu primer envío, o de enviar a una categoría nueva, necesitas un *endorsement*, o aval (arXiv, s. f.-m). Desde el 21 de enero de 2026, un correo institucional ya no basta por sí solo para los autores nuevos (Boboris, 2026b). Hay dos caminos:
+Antes de tu primer envío o de enviar a una categoría nueva, necesitas un *endorsement* (aval) (arXiv, s. f.-m). Desde el 21 de enero de 2026, un correo institucional ya no basta por sí solo para los autores nuevos (Boboris, 2026b). Hay dos caminos:
 
 - Tener un correo institucional académico o de investigación y haber reclamado la autoría de un artículo aceptado en la misma área de arXiv (Boboris, 2026b). Algunas de estas cuentas aún requieren un aval personal (arXiv, s. f.-m).
 - Pedir un aval personal a un autor establecido que conozcas, como tu asesor de tesis (arXiv, s. f.-m).
@@ -40,7 +40,7 @@ Elige la categoría principal según las descripciones de arXiv; por ejemplo, cs
 
 arXiv prefiere los archivos fuente de LaTeX (un sistema para preparar documentos científicos) y las figuras (arXiv, s. f.-i). Si escribiste en Word o Google Docs, sube un solo PDF con las fuentes tipográficas incluidas (arXiv, s. f.-j).
 
-Incluye todas las figuras, respetando mayúsculas y minúsculas en sus nombres, y revisa la vista previa, el título y el resumen antes del envío final (arXiv, s. f.-i).
+Incluye todas las figuras (respetando mayúsculas y minúsculas en sus nombres) y revisa la vista previa, el título y el resumen antes del envío final (arXiv, s. f.-i).
 
 ## Si escribes en español
 
@@ -54,7 +54,7 @@ La licencia propia de arXiv limita la reutilización por parte de otros. CC BY 4
 
 ## Después del envío
 
-Moderadores voluntarios pueden reclasificar o rechazar el trabajo (arXiv, s. f.-e). Estos controles pueden tardar de uno a cuatro días, o más (arXiv, s. f.-g).
+Moderadores voluntarios pueden reclasificar o rechazar el trabajo (arXiv, s. f.-e). Estos controles pueden tardar de uno a cuatro días o más (arXiv, s. f.-g).
 
 Desde el 1 de octubre de 2026, el límite es de dos envíos por persona en cada mes calendario y tres activos a la vez; los rechazados también cuentan (Boboris, 2026c).
 

@@ -38,7 +38,7 @@ const fecha = fechaCorta(post.data.date);
     <h1>{post.data.title}</h1>
     <p class={`dek dek-lead${esNoticia ? "" : " articulo-dek"}`}>{post.data.dek}</p>
     {post.data.fuente && (
-      <p class="byline">Fuente: {post.data.fuente.nombre} — <a href={post.data.fuente.url}>{post.data.fuente.url}</a></p>
+      <p class="byline">Fuente: {post.data.fuente.nombre} (<a href={post.data.fuente.url}>{post.data.fuente.url}</a>)</p>
     )}
     <ReadingTools paginas={usaPaginas} />
     <article class="prose">
