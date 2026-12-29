@@ -196,8 +196,9 @@ p { margin: 0; text-wrap: pretty; }
   opacity: 1;
   -webkit-mask-image: linear-gradient(
     to bottom,
-    #000 0%,
-    rgba(0, 0, 0, .85) 18%,
+    transparent 0%,
+    rgba(0, 0, 0, .32) 6%,
+    rgba(0, 0, 0, .65) 13%,
     rgba(0, 0, 0, .42) 38%,
     rgba(0, 0, 0, .16) 62%,
     rgba(0, 0, 0, .04) 82%,
@@ -205,8 +206,9 @@ p { margin: 0; text-wrap: pretty; }
   );
   mask-image: linear-gradient(
     to bottom,
-    #000 0%,
-    rgba(0, 0, 0, .85) 18%,
+    transparent 0%,
+    rgba(0, 0, 0, .32) 6%,
+    rgba(0, 0, 0, .65) 13%,
     rgba(0, 0, 0, .42) 38%,
     rgba(0, 0, 0, .16) 62%,
     rgba(0, 0, 0, .04) 82%,
