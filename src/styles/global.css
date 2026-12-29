@@ -180,78 +180,193 @@ p { margin: 0; text-wrap: pretty; }
 .btn--mod { background: var(--module); color: var(--fg); }
 .theme-btn { min-width: 36px; flex-shrink: 0; white-space: nowrap; }
 
-.portada-main {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
+.lema { color: var(--fg-2); max-width: var(--measure); }
+
+.home { padding-top: 1.5rem; padding-bottom: 5rem; overflow-x: clip; }
+.home-hero {
+  display: grid;
+  gap: 2.5rem;
+  margin-top: 2rem;
 }
-.portada-grano {
+.home-destacado,
+.home-card,
+.home-fila,
+.home-titulares a {
+  color: inherit;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+.home-destacado h2,
+.home-card h2,
+.home-fila h3 {
+  overflow-wrap: anywhere;
+}
+.home-cat {
+  margin-top: .85rem;
+  font: 400 12px/1.4 var(--mono);
+  letter-spacing: .04em;
+  color: var(--accent);
+}
+:root[data-theme="dark"] .home-cat { color: var(--accent); }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .home-cat { color: var(--accent); }
+}
+.home-destacado h2,
+.home-card h2 {
+  margin-top: .4rem;
+  font-size: var(--t-h2);
+}
+.home-dek {
+  margin-top: .75rem;
+  font-size: var(--t-dek);
+  font-style: italic;
+  max-width: 36rem;
+}
+.home-media {
+  aspect-ratio: 4 / 3;
+  background: #fff;
+  overflow: hidden;
+}
+.home-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.home-media--mini,
+.home-tipo--mini {
+  aspect-ratio: 1;
+  width: 5.5rem;
+  height: 5.5rem;
+  flex-shrink: 0;
+}
+.home-tipo {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  background: var(--ink);
+  color: var(--paper);
+  padding: 1.25rem;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+}
+.home-tipo--titulo h2 {
+  position: relative;
+  z-index: 1;
+  font-size: clamp(1.5rem, 1.15rem + 1.1vw, 2.375rem);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -.02em;
+  color: var(--paper);
+  text-wrap: balance;
+}
+.home-tipo-grano {
   position: absolute;
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  background-image: url("/portada-grano.svg");
-  background-repeat: repeat;
-  mix-blend-mode: multiply;
-  opacity: 1;
-  -webkit-mask-image: linear-gradient(
-    to bottom,
-    transparent 0%,
-    rgba(0, 0, 0, .32) 6%,
-    rgba(0, 0, 0, .65) 13%,
-    rgba(0, 0, 0, .42) 38%,
-    rgba(0, 0, 0, .16) 62%,
-    rgba(0, 0, 0, .04) 82%,
-    transparent 100%
-  );
-  mask-image: linear-gradient(
-    to bottom,
-    transparent 0%,
-    rgba(0, 0, 0, .32) 6%,
-    rgba(0, 0, 0, .65) 13%,
-    rgba(0, 0, 0, .42) 38%,
-    rgba(0, 0, 0, .16) 62%,
-    rgba(0, 0, 0, .04) 82%,
-    transparent 100%
-  );
-}
-:root[data-theme="dark"] .portada-grano {
   background-image: url("/portada-grano-oscuro.svg");
+  background-repeat: repeat;
   mix-blend-mode: screen;
+  opacity: .38;
+}
+.home-tipo--mini {
+  padding: 0;
+}
+:root[data-theme="dark"] .home-tipo {
+  background: var(--accent);
 }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .portada-grano {
-    background-image: url("/portada-grano-oscuro.svg");
-    mix-blend-mode: screen;
+  :root:not([data-theme="light"]) .home-tipo {
+    background: var(--accent);
   }
 }
-@supports (animation-timeline: scroll()) {
-  .portada-grano {
-    animation: portada-grano-fade linear both;
-    animation-timeline: scroll();
-    animation-range: 0 40vh;
+
+.home-secundarias {
+  display: grid;
+  gap: 2rem;
+}
+.home-titulares h2,
+.home-ultimo h2 {
+  font: 400 12px/1.4 var(--mono);
+  letter-spacing: .04em;
+  color: var(--fg-2);
+}
+.home-titulares ul {
+  list-style: none;
+  margin: 1rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+.home-titulares a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 1.125rem;
+  font-weight: 500;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.home-ultimo { margin-top: 4rem; }
+.home-filas {
+  margin-top: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+.home-fila {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  min-width: 0;
+}
+.home-fila-texto { min-width: 0; }
+.home-fila .home-cat { margin-top: 0; }
+.home-fila h3 {
+  margin-top: .25rem;
+  font-size: 1.25rem;
+}
+.home-fila .mono-date { margin-top: .35rem; }
+
+@media (min-width: 768px) {
+  .home { padding-top: 2rem; padding-bottom: 6rem; }
+  .home-hero {
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    gap: 2rem 2.5rem;
+    align-items: start;
+  }
+  .home-titulares { grid-column: 1 / -1; }
+  .home-fila { gap: 1.25rem; }
+  .home-media--mini,
+  .home-tipo--mini {
+    width: 6.5rem;
+    height: 6.5rem;
   }
 }
-@keyframes portada-grano-fade {
-  from { opacity: 1; }
-  to { opacity: 0; }
+@media (max-width: 1199px) {
+  .home-titulares { display: none; }
 }
-.wrap.portada {
-  position: relative;
-  z-index: 1;
-  width: min(100%, calc(40rem + 2 * var(--pad-x)));
-  padding-top: 2rem;
-  padding-bottom: 2rem;
-  text-align: left;
+@media (min-width: 1200px) {
+  .home-hero {
+    grid-template-columns: minmax(0, 1.45fr) minmax(0, .95fr) minmax(13rem, .7fr);
+  }
+  .home-titulares { grid-column: auto; }
+  .home-destacado h2 { font-size: var(--t-h1s); }
+  .home-destacado .home-tipo,
+  .home-destacado .home-media {
+    aspect-ratio: 1 / 1;
+  }
 }
-.lema { color: var(--fg-2); max-width: var(--measure); }
-.destacado { margin-top: 3rem; max-width: 40rem; }
-.destacado .mono-date { display: block; }
-.destacado .display { margin-top: .75rem; }
-.destacado .display a { color: inherit; text-decoration: none; }
-.destacado .display a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .12em; }
-.destacado .dek { margin-top: 1rem; max-width: var(--measure); }
+
+.home-destacado:active,
+.home-card:active,
+.home-fila:active,
+.home-titulares a:active {
+  opacity: .92;
+}
 
 .pagina { padding-top: 2rem; padding-bottom: 6rem; }
 .pagina .intro { margin-top: 1rem; max-width: var(--measure); }
@@ -416,11 +531,18 @@ html[data-paginas] .prose {
 @media (prefers-reduced-motion: reduce) {
   .btn { transition: none; }
   a { transition: none; }
-  .portada-grano { animation: none; }
   html[data-articulo] .leer-bar .theme-btn { transition: none; }
   @view-transition { navigation: none; }
 }
 
 @media (hover: hover) and (pointer: fine) {
   .btn:hover { opacity: .92; }
+  .home-destacado:hover h2,
+  .home-card:hover h2,
+  .home-fila:hover h3,
+  .home-titulares a:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: .12em;
+  }
 }

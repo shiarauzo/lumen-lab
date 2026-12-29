@@ -1,0 +1,22 @@
+---
+interface Props {
+  title: string;
+  figura?: string;
+  titulo?: boolean;
+  mini?: boolean;
+}
+const { title, figura, titulo = false, mini = false } = Astro.props;
+---
+{figura ? (
+  <div class:list={["home-media", { "home-media--mini": mini }]}>
+    <img src={figura} alt="" />
+  </div>
+) : (
+  <div
+    class:list={["home-tipo", { "home-tipo--mini": mini, "home-tipo--titulo": titulo }]}
+    aria-hidden={titulo ? undefined : true}
+  >
+    <span class="home-tipo-grano" aria-hidden="true"></span>
+    {titulo && <h2>{title}</h2>}
+  </div>
+)}
