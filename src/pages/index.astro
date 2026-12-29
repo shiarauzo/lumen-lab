@@ -12,7 +12,8 @@ const anunciados = articulos
   .filter((p) => p.data.estado === "anunciado")
   .sort((a, b) => a.data.date.valueOf() - b.data.date.valueOf());
 
-const destacado = publicados[0] ?? anunciados[0];
+const destacado =
+  publicados.find((p) => p.data.destacado) ?? publicados[0] ?? anunciados[0];
 
 const jsonLd = {
   "@context": "https://schema.org",

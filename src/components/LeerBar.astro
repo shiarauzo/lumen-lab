@@ -1,0 +1,24 @@
+---
+import ThemeToggle from "./ThemeToggle.astro";
+---
+<div class="leer-bar">
+  <a class="leer-salir" href="/" id="leer-salir" aria-label="Salir a la portada">Salir</a>
+  <ThemeToggle id="tema-leer" />
+</div>
+<script is:inline>
+(function () {
+  var a = document.getElementById("leer-salir");
+  if (!a) return;
+  a.addEventListener("click", function (e) {
+    try {
+      if (!document.referrer) return;
+      var from = new URL(document.referrer);
+      if (from.origin !== location.origin) return;
+      if (from.pathname === location.pathname) return;
+      if (history.length < 2) return;
+      e.preventDefault();
+      history.back();
+    } catch (err) {}
+  });
+})();
+</script>

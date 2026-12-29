@@ -1,8 +1,12 @@
-<button type="button" class="btn theme-btn" id="tema" aria-label="Cambiar a modo oscuro">Oscuro</button>
+---
+interface Props {
+  id?: string;
+}
+const { id = "tema" } = Astro.props;
+---
+<button type="button" class="btn theme-btn" id={id} aria-label="Cambiar a modo oscuro">Oscuro</button>
 <script is:inline>
 (function () {
-  var b = document.getElementById("tema");
-  if (!b) return;
   function isDark() {
     var t = document.documentElement.getAttribute("data-theme");
     if (t === "dark") return true;
@@ -11,15 +15,24 @@
   }
   function paint() {
     var dark = isDark();
-    b.textContent = dark ? "Claro" : "Oscuro";
-    b.setAttribute("aria-label", dark ? "Cambiar a modo claro" : "Cambiar a modo oscuro");
+    document.querySelectorAll(".theme-btn").forEach(function (b) {
+      b.textContent = dark ? "Claro" : "Oscuro";
+      b.setAttribute("aria-label", dark ? "Cambiar a modo claro" : "Cambiar a modo oscuro");
+    });
   }
-  paint();
-  b.addEventListener("click", function () {
+  if (window.__lumenTema) {
+    paint();
+    return;
+  }
+  window.__lumenTema = true;
+  document.addEventListener("click", function (e) {
+    var b = e.target && e.target.closest && e.target.closest(".theme-btn");
+    if (!b) return;
     var next = isDark() ? "light" : "dark";
     document.documentElement.setAttribute("data-theme", next);
-    try { localStorage.setItem("tema", next); } catch (e) {}
+    try { localStorage.setItem("tema", next); } catch (err) {}
     paint();
   });
+  paint();
 })();
 </script>
