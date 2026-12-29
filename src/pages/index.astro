@@ -1,19 +1,17 @@
 ---
-import { coleccion } from "../lib/colecciones";
-import { site } from "../data/edicion";
+import { piezasPortada } from "../lib/portada";
+import { edicion, site } from "../data/edicion";
 import Base from "../layouts/Base.astro";
+import CoverMedia from "../components/CoverMedia.astro";
 import { fechaCorta } from "../lib/fecha";
 
-const articulos = await coleccion("articulos");
-const publicados = articulos
-  .filter((p) => p.data.estado === "publicado")
-  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
-const anunciados = articulos
-  .filter((p) => p.data.estado === "anunciado")
-  .sort((a, b) => a.data.date.valueOf() - b.data.date.valueOf());
+const { destacado, secundarias, titulares, lista } = await piezasPortada();
+const edicionLinea = `Nº ${edicion.numero}, ${edicion.nombre.toLowerCase()}`;
 
-const destacado =
-  publicados.find((p) => p.data.destacado) ?? publicados[0] ?? anunciados[0];
+function meta(date: Date, minutos: number | null) {
+  const fecha = fechaCorta(date);
+  return minutos ? `${fecha}, ${minutos} min de lectura` : fecha;
+}
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -24,23 +22,76 @@ const jsonLd = {
   inLanguage: "es",
 };
 ---
-<Base jsonLd={jsonLd} italic>
-  <main id="contenido" class="portada-main">
-    <div class="portada-grano" aria-hidden="true"></div>
-    <div class="wrap portada">
+<Base jsonLd={jsonLd} italic portada>
+  <main id="contenido" class="wrap home">
+    <div class="home-masthead">
+      <p class="home-edicion">{edicionLinea}</p>
       <p class="lema">{site.bajada}</p>
-      {destacado && (
-        <section class="destacado" aria-labelledby="destacado-titulo">
-          <time class="mono-date" datetime={destacado.data.date.toISOString().slice(0, 10)}>
-            {fechaCorta(destacado.data.date)}
-          </time>
-          <h2 class="display" id="destacado-titulo">
-            <a href={`/articulos/${destacado.id}/`}>{destacado.data.title}</a>
-          </h2>
-          <p class="dek articulo-dek">{destacado.data.dek}</p>
-        </section>
-      )}
     </div>
+
+    {destacado && (
+      <section class="home-hero" aria-label="Destacados">
+        <a class="home-destacado" href={destacado.href}>
+          <CoverMedia title={destacado.title} figura={destacado.figura} titulo={!destacado.figura} />
+          <p class="home-cat">{destacado.categoria}</p>
+          {destacado.figura && <h2>{destacado.title}</h2>}
+          <p class="home-dek">{destacado.dek}</p>
+          <p class="home-meta">
+            <time datetime={destacado.date.toISOString().slice(0, 10)}>{meta(destacado.date, destacado.minutos)}</time>
+          </p>
+        </a>
+
+        {secundarias.length > 0 && (
+          <div class="home-secundarias">
+            {secundarias.map((item) => (
+              <a class="home-card" href={item.href}>
+                <CoverMedia title={item.title} figura={item.figura} />
+                <p class="home-cat">{item.categoria}</p>
+                <h2>{item.title}</h2>
+                <p class="home-meta">
+                  <time datetime={item.date.toISOString().slice(0, 10)}>{meta(item.date, item.minutos)}</time>
+                </p>
+              </a>
+            ))}
+          </div>
+        )}
+
+        {titulares.length > 0 && (
+          <aside class="home-titulares" aria-labelledby="titulares-titulo">
+            <h2 id="titulares-titulo">Titulares</h2>
+            <ol>
+              {titulares.slice(0, 4).map((item, i) => (
+                <li>
+                  <a href={item.href}>
+                    <span class="home-titulares-n" aria-hidden="true">{i + 1}</span>
+                    <span class="home-titulares-t">{item.title}</span>
+                  </a>
+                </li>
+              ))}
+            </ol>
+          </aside>
+        )}
+      </section>
+    )}
+
+    {lista.length > 0 && (
+      <section class="home-ultimo" aria-labelledby="ultimo-titulo">
+        <h2 id="ultimo-titulo">Lo último</h2>
+        <div class="home-filas">
+          {lista.map((item) => (
+            <a class="home-fila" href={item.href}>
+              <CoverMedia title={item.title} figura={item.figura} mini />
+              <div class="home-fila-texto">
+                <p class="home-cat">{item.categoria}</p>
+                <h3>{item.title}</h3>
+                <p class="home-meta">
+                  <time datetime={item.date.toISOString().slice(0, 10)}>{meta(item.date, item.minutos)}</time>
+                </p>
+              </div>
+            </a>
+          ))}
+        </div>
+      </section>
+    )}
   </main>
 </Base>
-<script src="../scripts/portada-grano.ts"></script>

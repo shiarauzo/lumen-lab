@@ -7,7 +7,7 @@ export const edicion = {
 export const site = {
   name: "Lumen Lab",
   url: "https://lumen-lab-eta.vercel.app",
-  title: "Lumen Lab — Revista digital de divulgación científica para Latinoamérica",
+  title: "Lumen Lab: revista digital de divulgación científica para Latinoamérica",
   description:
     "Revista digital y gratuita de divulgación científica para Latinoamérica. Tecnología, ciencia y noticias explicadas en español claro.",
   bajada: "Revista digital de divulgación científica para Latinoamérica.",

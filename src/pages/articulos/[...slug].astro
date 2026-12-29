@@ -4,7 +4,7 @@ import ReadingTools from "../../components/ReadingTools.astro";
 import { site } from "../../data/edicion";
 import Base from "../../layouts/Base.astro";
 import { fechaCorta } from "../../lib/fecha";
-import { contarPalabras, minutosLectura } from "../../lib/lectura";
+import { minutosLectura } from "../../lib/lectura";
 
 export async function getStaticPaths() {
   const posts = await getCollection("articulos");
@@ -17,9 +17,7 @@ export async function getStaticPaths() {
 const { post } = Astro.props;
 const { Content } = await render(post);
 const anunciado = post.data.estado === "anunciado";
-const palabras = contarPalabras(post.body ?? "");
 const minutos = anunciado ? null : minutosLectura(post.body ?? "");
-const usaPaginas = !anunciado && palabras >= 600;
 const fecha = fechaCorta(post.data.date);
 
 const jsonLd = anunciado
@@ -47,16 +45,26 @@ const jsonLd = anunciado
 >
   <main id="contenido" class="wrap articulo">
     <p class="crumb"><a href="/articulos/">← Artículos</a></p>
-    <p class="meta-line">
-      <time datetime={post.data.date.toISOString().slice(0, 10)}>{fecha}</time>
-      {minutos ? `, ${minutos} min de lectura` : ""}
-    </p>
-    <h1>{post.data.title}</h1>
-    <p class="dek dek-lead articulo-dek">{post.data.dek}</p>
-    {!anunciado && <ReadingTools paginas={usaPaginas} />}
-    <article class="prose">
-      <Content />
-    </article>
+    {!anunciado && <ReadingTools paginas />}
+    <div class="libro">
+      <div class="libro-escena">
+        <div class="libro-hoja libro-hoja--atras" aria-hidden="true"></div>
+        <div class="libro-hoja libro-hoja--frente">
+          <div class="libro-col">
+            <p class="meta-line">
+              <time datetime={post.data.date.toISOString().slice(0, 10)}>{fecha}</time>{minutos ? `, ${minutos} min de lectura` : ""}
+            </p>
+            <h1>{post.data.title}</h1>
+            <p class="dek dek-lead articulo-dek">{post.data.dek}</p>
+            <article class="prose">
+              <Content />
+            </article>
+          </div>
+        </div>
+      </div>
+      <button type="button" class="libro-zona libro-zona--izq" aria-label="Página anterior"></button>
+      <button type="button" class="libro-zona libro-zona--der" aria-label="Página siguiente"></button>
+    </div>
   </main>
 </Base>
-{usaPaginas && <script src="../../scripts/paginas.ts"></script>}
+<script src="../../scripts/paginas.ts"></script>

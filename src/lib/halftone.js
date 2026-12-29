@@ -1,4 +1,4 @@
-// halftone.js — genera un campo de puntos (SVG) determinista a partir de una semilla.
+// halftone.js: genera un campo de puntos (SVG) determinista a partir de una semilla.
 // Sin dependencias. Úsalo en build (Astro frontmatter) para portada, artículos y OG.
 export function rng(seed) {
   // mulberry32
