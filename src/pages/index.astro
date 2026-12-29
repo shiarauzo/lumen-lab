@@ -1,11 +1,12 @@
 ---
 import { piezasPortada } from "../lib/portada";
-import { site } from "../data/edicion";
+import { edicion, site } from "../data/edicion";
 import Base from "../layouts/Base.astro";
 import CoverMedia from "../components/CoverMedia.astro";
 import { fechaCorta } from "../lib/fecha";
 
 const { destacado, secundarias, titulares, lista } = await piezasPortada();
+const edicionLinea = `Nº ${edicion.numero}, ${edicion.nombre.toLowerCase()}`;
 
 function meta(date: Date, minutos: number | null) {
   const fecha = fechaCorta(date);
@@ -23,7 +24,10 @@ const jsonLd = {
 ---
 <Base jsonLd={jsonLd} italic portada>
   <main id="contenido" class="wrap home">
-    <p class="lema">{site.bajada}</p>
+    <div class="home-masthead">
+      <p class="home-edicion">{edicionLinea}</p>
+      <p class="lema">{site.bajada}</p>
+    </div>
 
     {destacado && (
       <section class="home-hero" aria-label="Destacados">
@@ -32,6 +36,9 @@ const jsonLd = {
           <p class="home-cat">{destacado.categoria}</p>
           {destacado.figura && <h2>{destacado.title}</h2>}
           <p class="home-dek">{destacado.dek}</p>
+          <p class="home-meta">
+            <time datetime={destacado.date.toISOString().slice(0, 10)}>{meta(destacado.date, destacado.minutos)}</time>
+          </p>
         </a>
 
         {secundarias.length > 0 && (
@@ -41,6 +48,9 @@ const jsonLd = {
                 <CoverMedia title={item.title} figura={item.figura} />
                 <p class="home-cat">{item.categoria}</p>
                 <h2>{item.title}</h2>
+                <p class="home-meta">
+                  <time datetime={item.date.toISOString().slice(0, 10)}>{meta(item.date, item.minutos)}</time>
+                </p>
               </a>
             ))}
           </div>
@@ -49,13 +59,16 @@ const jsonLd = {
         {titulares.length > 0 && (
           <aside class="home-titulares" aria-labelledby="titulares-titulo">
             <h2 id="titulares-titulo">Titulares</h2>
-            <ul>
-              {titulares.map((item) => (
+            <ol>
+              {titulares.slice(0, 4).map((item, i) => (
                 <li>
-                  <a href={item.href}>{item.title}</a>
+                  <a href={item.href}>
+                    <span class="home-titulares-n" aria-hidden="true">{i + 1}</span>
+                    <span class="home-titulares-t">{item.title}</span>
+                  </a>
                 </li>
               ))}
-            </ul>
+            </ol>
           </aside>
         )}
       </section>
@@ -71,7 +84,7 @@ const jsonLd = {
               <div class="home-fila-texto">
                 <p class="home-cat">{item.categoria}</p>
                 <h3>{item.title}</h3>
-                <p class="mono-date">
+                <p class="home-meta">
                   <time datetime={item.date.toISOString().slice(0, 10)}>{meta(item.date, item.minutos)}</time>
                 </p>
               </div>

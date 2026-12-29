@@ -41,7 +41,16 @@ const fullTitle = title.includes("Lumen Lab") ? title : `${title} · Lumen Lab`;
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <script is:inline>
-      (function(){try{var t=localStorage.getItem("tema");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}})();
+      (function(){
+        try{var t=localStorage.getItem("tema");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}
+        try{
+          if(document.documentElement.hasAttribute("data-articulo")&&localStorage.getItem("paginas")!=="0"){
+            document.documentElement.setAttribute("data-paginas","");
+          }
+        }catch(e){
+          if(document.documentElement.hasAttribute("data-articulo"))document.documentElement.setAttribute("data-paginas","");
+        }
+      })();
     </script>
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
@@ -70,8 +79,17 @@ const fullTitle = title.includes("Lumen Lab") ? title : `${title} · Lumen Lab`;
   </head>
   <body>
     {portada && <div class="portada-grano" aria-hidden="true"></div>}
+    {articulo && <div class="papel" aria-hidden="true"></div>}
     <a class="skip" href="#contenido">Saltar al contenido</a>
     {articulo && <LeerBar />}
+    <noscript>
+      <style>
+        html[data-paginas] .libro-col { height: auto; overflow: visible; columns: auto; }
+        html[data-paginas] .articulo, html[data-paginas] .libro { height: auto; overflow: visible; }
+        html[data-paginas] .libro-zona { display: none; }
+        html[data-paginas] { overflow: auto; }
+      </style>
+    </noscript>
     <Header />
     <slot />
     <Footer />
